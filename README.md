@@ -34,6 +34,8 @@ The workflow in `.github/workflows/pages.yml` deploys the repository root to Git
 2. Push the project to the `main` branch, or run the **Deploy SebaBook demo to GitHub Pages** workflow from the Actions tab.
 3. Wait for the workflow to complete. GitHub Pages will show the public URL under **Settings > Pages**.
 
+If the first push happened before selecting **GitHub Actions**, open the workflow under **Actions** and run it manually after changing the setting.
+
 ## Before any real-world use
 
 This static demo is not suitable for a clinic or real patient data. A production system would need a secure backend, real authentication and authorization, protected storage and transport, backups, audit controls, and an appropriate privacy and compliance review. Do not treat this repository or its demo records as a deployable clinical system.
