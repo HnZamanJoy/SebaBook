@@ -1,0 +1,3106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description"
+        content="Explore SebaBook, a fictional clinic appointment and patient-records interface. Public demo only; never enter real health information.">
+    <meta name="theme-color" content="#EEF8FF">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SebaBook — Clinic Appointment Demo">
+    <meta property="og:description"
+        content="A browser-based clinic appointment demo. Fictional data only; not for clinical use.">
+    <title>SebaBook | Clinic Appointment Demo</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+    <style>
+        :root {
+            --bg: #EEF8FF;
+            --card: #fff;
+            --ink: #082F49;
+            --mut: #4A6479;
+            --pri: #0276B8;
+            --pri2: #DDF1FD;
+            --ln: #CFE6F5;
+            --acc: #F59E0B;
+            --ok: #047857;
+            --ok2: #D1FAE5;
+            --bad: #B3261E;
+            --bad2: #FADAD7;
+            --wbg: #FCEBC9;
+            --wink: #6B4300;
+            --sh: 0 8px 24px rgba(3, 105, 161, .10);
+            --o1: rgba(56, 189, 248, .34);
+            --o2: rgba(125, 211, 252, .28);
+            --o3: rgba(147, 197, 253, .22);
+            --gl: rgba(255, 255, 255, .72);
+            --gb: rgba(255, 255, 255, .85);
+            --onp: #fff;
+            --av-a: #0F766E;
+            --av-b: #0284C7;
+            --th-bg: #FEF3C7;
+            --th-fg: #B45309;
+            --th-bd: rgba(217, 119, 6, .28);
+            --thm-bg: #E0E7FF;
+            --thm-fg: #4338CA;
+            --thm-bd: rgba(99, 102, 241, .28);
+            --tha-bg: #E0F2FE;
+            --tha-fg: #0369A1;
+            --tha-bd: rgba(2, 132, 199, .26);
+            --sz-bg: #EDE9FE;
+            --sz-fg: #6D28D9;
+            --sz-bd: rgba(124, 58, 237, .24);
+            --bl-bg: #CCFBF1;
+            --bl-fg: #0F766E;
+            --bl-bd: rgba(13, 148, 136, .26);
+            --lo-bg: #FFE4E6;
+            --lo-fg: #BE123C;
+            --lo-bd: rgba(225, 29, 72, .24);
+            --adm: #7C3AED;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #06182A;
+                --card: #0C2A44;
+                --ink: #E6F4FD;
+                --mut: #9DBBD1;
+                --pri: #6CC9FA;
+                --pri2: #0F3A5C;
+                --ln: #1B4466;
+                --onp: #032033;
+                --ok: #34D399;
+                --ok2: #064E3B;
+                --bad: #FF8A80;
+                --bad2: #4A1816;
+                --wbg: #4B3207;
+                --wink: #FDE68A;
+                --sh: 0 8px 24px rgba(0, 0, 0, .42);
+                --o1: rgba(56, 189, 248, .18);
+                --o2: rgba(14, 165, 233, .13);
+                --o3: rgba(99, 102, 241, .13);
+                --gl: rgba(12, 42, 68, .72);
+                --gb: rgba(255, 255, 255, .09);
+                --av-a: #14B8A6;
+                --av-b: #0EA5E9;
+                --th-bg: rgba(245, 158, 11, .16);
+                --th-fg: #FCD34D;
+                --th-bd: rgba(251, 191, 36, .30);
+                --thm-bg: rgba(129, 140, 248, .18);
+                --thm-fg: #C7D2FE;
+                --thm-bd: rgba(165, 180, 252, .30);
+                --tha-bg: rgba(56, 189, 248, .16);
+                --tha-fg: #7DD3FC;
+                --tha-bd: rgba(56, 189, 248, .28);
+                --sz-bg: rgba(167, 139, 250, .18);
+                --sz-fg: #DDD6FE;
+                --sz-bd: rgba(167, 139, 250, .30);
+                --bl-bg: rgba(20, 184, 166, .16);
+                --bl-fg: #5EEAD4;
+                --bl-bd: rgba(45, 212, 191, .28);
+                --lo-bg: rgba(244, 63, 94, .18);
+                --lo-fg: #FDA4AF;
+                --lo-bd: rgba(251, 113, 133, .30);
+                --adm: #C4B5FD;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #06182A;
+            --card: #0C2A44;
+            --ink: #E6F4FD;
+            --mut: #9DBBD1;
+            --pri: #6CC9FA;
+            --pri2: #0F3A5C;
+            --ln: #1B4466;
+            --onp: #032033;
+            --ok: #34D399;
+            --ok2: #064E3B;
+            --bad: #FF8A80;
+            --bad2: #4A1816;
+            --wbg: #4B3207;
+            --wink: #FDE68A;
+            --sh: 0 8px 24px rgba(0, 0, 0, .42);
+            --o1: rgba(56, 189, 248, .18);
+            --o2: rgba(14, 165, 233, .13);
+            --o3: rgba(99, 102, 241, .13);
+            --gl: rgba(12, 42, 68, .72);
+            --gb: rgba(255, 255, 255, .09);
+            --av-a: #14B8A6;
+            --av-b: #0EA5E9;
+            --th-bg: rgba(245, 158, 11, .16);
+            --th-fg: #FCD34D;
+            --th-bd: rgba(251, 191, 36, .30);
+            --thm-bg: rgba(129, 140, 248, .18);
+            --thm-fg: #C7D2FE;
+            --thm-bd: rgba(165, 180, 252, .30);
+            --tha-bg: rgba(56, 189, 248, .16);
+            --tha-fg: #7DD3FC;
+            --tha-bd: rgba(56, 189, 248, .28);
+            --sz-bg: rgba(167, 139, 250, .18);
+            --sz-fg: #DDD6FE;
+            --sz-bd: rgba(167, 139, 250, .30);
+            --bl-bg: rgba(20, 184, 166, .16);
+            --bl-fg: #5EEAD4;
+            --bl-bd: rgba(45, 212, 191, .28);
+            --lo-bg: rgba(244, 63, 94, .18);
+            --lo-fg: #FDA4AF;
+            --lo-bd: rgba(251, 113, 133, .30);
+            --adm: #C4B5FD;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            --b: clamp(14px, 13px + .25vw, 16px);
+            font-size: calc(var(--b) * var(--z, 1))
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+            line-height: 1.48;
+            padding-bottom: 108px;
+            background-image: radial-gradient(60vmax 40vmax at 8% -5%, var(--o1), transparent 62%),
+                radial-gradient(50vmax 40vmax at 100% 18%, var(--o2), transparent 62%),
+                radial-gradient(55vmax 45vmax at 0% 100%, var(--o3), transparent 62%);
+            background-attachment: fixed;
+            transition: background-color .3s, color .3s
+        }
+
+        .demo-banner {
+            max-width: 1100px;
+            margin: 12px auto 0;
+            padding: 10px 14px;
+            border: 1px solid var(--th-bd);
+            border-radius: 14px;
+            background: var(--th-bg);
+            color: var(--th-fg);
+            font-size: .9rem
+        }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5;
+            background: color-mix(in srgb, var(--card) 90%, transparent);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            color: var(--ink);
+            border-bottom: 1px solid var(--ln);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px
+        }
+
+        header h1 {
+            font-size: 1.12rem;
+            margin: 0;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        #hb {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex: none
+        }
+
+        header button {
+            background: var(--pri2);
+            color: var(--pri);
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 6px 11px;
+            min-width: 38px;
+            min-height: 38px;
+            font: inherit;
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: transform .15s, filter .15s, background-color .15s, border-color .15s
+        }
+
+        header button:hover {
+            filter: brightness(.97);
+            transform: translateY(-1px)
+        }
+
+        header button:active {
+            transform: scale(.96)
+        }
+
+        header button.hb-th.is-light {
+            background: var(--th-bg);
+            color: var(--th-fg);
+            border-color: var(--th-bd)
+        }
+
+        header button.hb-th.is-dark {
+            background: var(--thm-bg);
+            color: var(--thm-fg);
+            border-color: var(--thm-bd)
+        }
+
+        header button.hb-th.is-auto {
+            background: var(--tha-bg);
+            color: var(--tha-fg);
+            border-color: var(--tha-bd)
+        }
+
+        header button.hb-sz {
+            background: var(--sz-bg);
+            color: var(--sz-fg);
+            border-color: var(--sz-bd)
+        }
+
+        header button.hb-sz.on {
+            box-shadow: inset 0 0 0 1px var(--sz-fg)
+        }
+
+        header button.hb-bell {
+            background: var(--bl-bg);
+            color: var(--bl-fg);
+            border-color: var(--bl-bd);
+            padding: 6px 12px
+        }
+
+        header button.hb-bell .hb-cnt {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            font-size: .78rem;
+            background: color-mix(in srgb, var(--bl-fg) 14%, transparent)
+        }
+
+        header button.hb-bell.has .hb-cnt {
+            background: var(--bl-fg);
+            color: var(--card)
+        }
+
+        header button.hb-out {
+            background: var(--lo-bg);
+            color: var(--lo-fg);
+            border-color: var(--lo-bd)
+        }
+
+        .lg {
+            display: inline-grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #0284C7, #38BDF8);
+            color: #fff;
+            margin-right: 8px;
+            flex: none
+        }
+
+        .lg .ic {
+            width: 18px;
+            height: 18px
+        }
+
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: clamp(10px, 3vw, 18px)
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin: 4px 0 10px;
+            letter-spacing: -.01em
+        }
+
+        h3 {
+            margin: 0 0 6px;
+            font-size: 1.02rem
+        }
+
+        .mut {
+            color: var(--mut);
+            font-size: .88rem
+        }
+
+        .card {
+            background: var(--gl);
+            -webkit-backdrop-filter: blur(16px) saturate(1.4);
+            backdrop-filter: blur(16px) saturate(1.4);
+            border: 1px solid var(--gb);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: var(--sh);
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .sp {
+            justify-content: space-between
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: auto;
+            max-width: 100%;
+            background: linear-gradient(135deg, var(--pri), color-mix(in srgb, var(--pri) 72%, #38BDF8));
+            color: var(--onp, #fff);
+            border: 0;
+            border-radius: 999px;
+            padding: 9px 17px;
+            min-height: 42px;
+            font: inherit;
+            font-size: .9rem;
+            font-weight: 700;
+            line-height: 1.2;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 5px 14px color-mix(in srgb, var(--pri) 28%, transparent);
+            transition: transform .15s, filter .15s
+        }
+
+        .btn.o {
+            background: transparent;
+            color: var(--pri);
+            border: 2px solid var(--pri);
+            box-shadow: none
+        }
+
+        .btn.d {
+            background: var(--bad);
+            color: #fff;
+            box-shadow: none
+        }
+
+        .btn.ok {
+            background: var(--ok);
+            color: #fff;
+            box-shadow: none
+        }
+
+        .btn.sm {
+            padding: 6px 12px;
+            min-height: 34px;
+            font-size: .83rem
+        }
+
+        .row .btn,
+        .card .btn.o,
+        .card .btn.d,
+        .card .btn.ok {
+            padding: 7px 14px;
+            min-height: 38px;
+            font-size: .86rem
+        }
+
+        .row .btn.sm,
+        .card .btn.sm {
+            padding: 5px 11px;
+            min-height: 32px;
+            font-size: .8rem
+        }
+
+        .btn:disabled {
+            opacity: .45;
+            cursor: not-allowed
+        }
+
+        .btn:active,
+        .chip:active,
+        .tile:active {
+            transform: scale(.97)
+        }
+
+        .btn:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid var(--acc);
+            outline-offset: 2px
+        }
+
+        input,
+        select,
+        textarea {
+            font: inherit;
+            color: var(--ink);
+            background: var(--gl);
+            border: 2px solid var(--ln);
+            border-radius: 14px;
+            padding: 9px 12px;
+            min-height: 42px;
+            width: 100%;
+            font-size: .94rem
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--pri);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--pri) 18%, transparent)
+        }
+
+        input[type=search] {
+            margin: 4px 0
+        }
+
+        label {
+            font-weight: 700;
+            display: block;
+            margin: 8px 0 4px;
+            font-size: .9rem
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+            gap: 8px
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 12px;
+            margin-bottom: 12px
+        }
+
+        .cols .card {
+            margin: 0
+        }
+
+        .chip {
+            border: 2px solid var(--ln);
+            background: var(--gl);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 6px 12px;
+            min-height: 38px;
+            font: inherit;
+            font-size: .87rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: transform .15s, background-color .2s
+        }
+
+        .chip input {
+            width: auto;
+            min-height: 0;
+            margin-right: 4px
+        }
+
+        .chip.on {
+            border-color: var(--pri);
+            background: var(--pri2);
+            color: var(--pri);
+            font-weight: 700
+        }
+
+        .chip:disabled {
+            opacity: .4;
+            text-decoration: line-through;
+            cursor: not-allowed
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--pri2);
+            color: var(--pri);
+            border-radius: 999px;
+            padding: 2px 9px;
+            font-size: .78rem;
+            font-weight: 700
+        }
+
+        .tag.w {
+            background: var(--wbg);
+            color: var(--wink)
+        }
+
+        .tag.x {
+            background: var(--bad2);
+            color: var(--bad)
+        }
+
+        .tag.ok {
+            background: var(--ok2);
+            color: var(--ok)
+        }
+
+        .tag.info {
+            background: #DBEAFE;
+            color: #1D4ED8
+        }
+
+        :root[data-theme=dark] .tag.info {
+            background: #1E3A8A;
+            color: #BFDBFE
+        }
+
+        nav {
+            position: fixed;
+            left: 12px;
+            right: 12px;
+            bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+            z-index: 5;
+            background: var(--gl);
+            -webkit-backdrop-filter: blur(22px) saturate(1.7);
+            backdrop-filter: blur(22px) saturate(1.7);
+            border: 1px solid var(--gb);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+            display: flex;
+            overflow: hidden
+        }
+
+        nav button {
+            flex: 1;
+            border: 0;
+            background: none;
+            color: var(--mut);
+            font: inherit;
+            font-size: .72rem;
+            padding: 7px 2px;
+            min-height: 54px;
+            cursor: pointer;
+            transition: background-color .2s, color .2s
+        }
+
+        nav button b {
+            display: block;
+            font-size: 1.3rem
+        }
+
+        nav b .ic {
+            display: block;
+            margin: 0 auto 2px;
+            width: 22px;
+            height: 22px
+        }
+
+        nav button.on {
+            color: var(--pri);
+            font-weight: 700;
+            background: var(--pri2);
+            border-radius: 18px;
+            margin: 5px
+        }
+
+        #m {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .52);
+            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 10
+        }
+
+        #m.s {
+            display: flex
+        }
+
+        #m>div {
+            background: color-mix(in srgb, var(--card) 92%, transparent);
+            -webkit-backdrop-filter: blur(24px);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--gb);
+            width: 100%;
+            max-width: 680px;
+            max-height: 92vh;
+            overflow: auto;
+            border-radius: 26px 26px 0 0;
+            padding: 18px
+        }
+
+        @keyframes up {
+            from {
+                transform: translateY(26px);
+                opacity: 0
+            }
+        }
+
+        #m.s>div {
+            animation: up .2s ease-out
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            #m.s>div {
+                animation: none
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid var(--ln);
+            font-size: .9rem
+        }
+
+        .sc {
+            overflow-x: auto
+        }
+
+        .tour {
+            background: var(--wbg);
+            color: var(--wink);
+            border-radius: 16px;
+            padding: 13px;
+            margin-bottom: 12px
+        }
+
+        .sw {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0
+        }
+
+        .sw input {
+            width: 24px;
+            height: 24px;
+            min-height: 0;
+            flex: none
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 14px;
+            box-shadow: var(--sh);
+            background-image: linear-gradient(135deg, #CFEBFE, #8FD3FB 55%, #4CB8F5);
+            color: #082F49
+        }
+
+        :root[data-theme=dark] .hero {
+            background-image: linear-gradient(135deg, #0C4A6E, #0369A1 55%, #0EA5E9);
+            color: #fff
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) .hero {
+                background-image: linear-gradient(135deg, #0C4A6E, #0369A1 55%, #0EA5E9);
+                color: #fff
+            }
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .32);
+            pointer-events: none
+        }
+
+        .hero::before {
+            width: 170px;
+            height: 170px;
+            right: -50px;
+            top: -60px
+        }
+
+        .hero::after {
+            width: 110px;
+            height: 110px;
+            right: 50px;
+            bottom: -60px;
+            background: rgba(255, 255, 255, .2)
+        }
+
+        .hero h2 {
+            font-size: 1.55rem;
+            margin: 0 0 6px
+        }
+
+        .hero p {
+            margin: 0;
+            opacity: .92
+        }
+
+        .nx {
+            background: rgba(255, 255, 255, .58);
+            border-radius: 16px;
+            padding: 12px;
+            margin-top: 12px;
+            display: grid;
+            gap: 3px
+        }
+
+        :root[data-theme=dark] .nx {
+            background: rgba(255, 255, 255, .15)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) .nx {
+                background: rgba(255, 255, 255, .15)
+            }
+        }
+
+        .nx b {
+            font-size: 1.05rem
+        }
+
+        .hero .btn {
+            background: #0276B8;
+            color: #fff;
+            margin-top: 12px
+        }
+
+        :root[data-theme=dark] .hero .btn {
+            background: #fff;
+            color: #0C4A6E
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) .hero .btn {
+                background: #fff;
+                color: #0C4A6E
+            }
+        }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px
+        }
+
+        .tile {
+            border: 1px solid var(--gb);
+            background: var(--gl);
+            color: var(--ink);
+            border-radius: 18px;
+            padding: 12px 4px;
+            font: inherit;
+            font-size: .82rem;
+            cursor: pointer;
+            box-shadow: var(--sh);
+            min-height: 80px;
+            transition: transform .2s
+        }
+
+        .tile b {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            margin: 0 auto 6px;
+            display: grid;
+            place-items: center;
+            background: var(--pri2);
+            color: var(--pri)
+        }
+
+        .tile b .ic {
+            width: 24px;
+            height: 24px
+        }
+
+        .tile:nth-child(1) b {
+            background: rgba(244, 63, 94, .14);
+            color: #F43F5E
+        }
+
+        .tile:nth-child(2) b {
+            background: rgba(59, 130, 246, .14);
+            color: #3B82F6
+        }
+
+        .tile:nth-child(3) b {
+            background: rgba(245, 158, 11, .16);
+            color: #F59E0B
+        }
+
+        .tile:nth-child(4) b {
+            background: rgba(236, 72, 153, .14);
+            color: #EC4899
+        }
+
+        .tile:nth-child(5) b {
+            background: rgba(139, 92, 246, .14);
+            color: #8B5CF6
+        }
+
+        .tile:nth-child(6) b {
+            background: rgba(16, 185, 129, .16);
+            color: #10B981
+        }
+
+        .av {
+            float: left;
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            margin: 0 12px 6px 0;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            background: linear-gradient(135deg, hsl(var(--h) 62% 46%), hsl(calc(var(--h) + 32) 62% 36%))
+        }
+
+        .dc::after {
+            content: "";
+            display: block;
+            clear: both
+        }
+
+        .rt {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            align-items: center;
+            margin: 5px 0;
+            color: var(--mut);
+            font-size: .88rem
+        }
+
+        .rt .ic {
+            width: 15px;
+            height: 15px;
+            vertical-align: -2px
+        }
+
+        .rt .star {
+            fill: #F59E0B;
+            stroke: #F59E0B
+        }
+
+        .rt b {
+            color: var(--ink)
+        }
+
+        .rt.live {
+            color: var(--ok);
+            font-weight: 700
+        }
+
+        .ic {
+            width: 1.15em;
+            height: 1.15em;
+            vertical-align: middle;
+            flex: none
+        }
+
+        .ok-ic {
+            display: inline-grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--ok2);
+            color: var(--ok);
+            vertical-align: middle
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+            background: var(--ink);
+            color: var(--bg);
+            padding: 10px 18px;
+            border-radius: 999px;
+            z-index: 25;
+            font-weight: 700;
+            font-size: .88rem;
+            max-width: 92vw;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .28)
+        }
+
+        #who {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            padding-right: 4px
+        }
+
+        .av2 {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--av-a), var(--av-b));
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: .8rem;
+            box-shadow: 0 3px 10px color-mix(in srgb, var(--av-b) 28%, transparent);
+            flex: none
+        }
+
+        .wt {
+            display: grid;
+            line-height: 1.15;
+            min-width: 0
+        }
+
+        .wt b {
+            font-size: .86rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 150px
+        }
+
+        .wt small {
+            color: var(--mut);
+            font-size: .72rem;
+            font-weight: 700
+        }
+
+        .wt small.role-p {
+            color: var(--ok)
+        }
+
+        .wt small.role-d {
+            color: var(--pri)
+        }
+
+        .wt small.role-a {
+            color: var(--adm)
+        }
+
+        .bar {
+            display: grid;
+            grid-template-columns: 115px 1fr 48px;
+            gap: 8px;
+            align-items: center;
+            margin: 7px 0;
+            font-size: .84rem
+        }
+
+        .bar i {
+            display: block;
+            height: 8px;
+            border-radius: 99px;
+            background: var(--pri2);
+            position: relative;
+            overflow: hidden
+        }
+
+        .bar i::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: var(--w);
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--pri), #38BDF8)
+        }
+
+        .bar b {
+            text-align: right;
+            font-size: .82rem
+        }
+
+        .seg {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            background: var(--pri2);
+            padding: 5px;
+            border-radius: 16px;
+            margin-bottom: 12px
+        }
+
+        .seg button {
+            flex: 1;
+            min-width: 100px;
+            border: 0;
+            background: transparent;
+            color: var(--mut);
+            font: inherit;
+            font-size: .85rem;
+            font-weight: 700;
+            padding: 8px 10px;
+            border-radius: 12px;
+            cursor: pointer
+        }
+
+        .seg button.on {
+            background: var(--card);
+            color: var(--pri);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08)
+        }
+
+        .dropz {
+            border: 2px dashed var(--pri);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            background: color-mix(in srgb, var(--pri2) 45%, transparent);
+            cursor: pointer;
+            margin: 8px 0
+        }
+
+        .dropz.over {
+            background: var(--pri2)
+        }
+
+        .alrt {
+            background: var(--bad2);
+            color: var(--bad);
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: .86rem;
+            font-weight: 700;
+            margin: 6px 0
+        }
+
+        .warn {
+            background: var(--wbg);
+            color: var(--wink);
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: .86rem;
+            font-weight: 700;
+            margin: 6px 0
+        }
+
+        .okbox {
+            background: var(--ok2);
+            color: var(--ok);
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: .86rem;
+            font-weight: 700;
+            margin: 6px 0
+        }
+
+        .print-doc {
+            background: #fff;
+            color: #0F172A;
+            border: 1px solid #CBD5E1;
+            border-radius: 14px;
+            padding: 16px;
+            margin: 8px 0
+        }
+
+        .print-doc h3,
+        .print-doc h2 {
+            color: #0F172A
+        }
+
+        .print-doc hr {
+            border: 0;
+            border-top: 1px dashed #CBD5E1;
+            margin: 10px 0
+        }
+
+        .qrow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .qrow:last-child {
+            border-bottom: 0
+        }
+
+        .det-top {
+            text-align: center;
+            padding: 6px 0 4px
+        }
+
+        .det-chk {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--ok2);
+            color: var(--ok);
+            display: inline-grid;
+            place-items: center;
+            margin-bottom: 8px
+        }
+
+        .det-chk .ic {
+            width: 24px;
+            height: 24px;
+            stroke-width: 2.5
+        }
+
+        .det-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin: 18px 0
+        }
+
+        .det-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px
+        }
+
+        .det-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--ln);
+            background: var(--card);
+            color: var(--pri);
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        .det-lbl {
+            font-size: .8rem;
+            color: var(--mut);
+            line-height: 1.2
+        }
+
+        .det-val {
+            font-size: .96rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.3;
+            margin-top: 2px
+        }
+
+        .note-box {
+            background: color-mix(in srgb, var(--pri2) 68%, transparent);
+            border: 1px solid var(--ln);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            color: var(--ink);
+            margin: 10px 0 16px
+        }
+
+        .note-box .ic {
+            color: var(--pri);
+            margin-top: 2px
+        }
+
+        .det-acts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px
+        }
+
+        .det-acts .btn {
+            width: 100%;
+            border-radius: 12px
+        }
+
+        @media(max-width:440px) {
+            .det-acts {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .tbl-card {
+            padding: 0;
+            overflow: hidden
+        }
+
+        .ap-tbl {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        .ap-tbl th {
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--mut);
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--ln);
+            white-space: nowrap
+        }
+
+        .ap-tbl td {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--ln);
+            vertical-align: middle;
+            font-size: .9rem
+        }
+
+        .ap-tbl tr:last-child td {
+            border-bottom: 0
+        }
+
+        .ap-tbl tbody tr:hover {
+            background: color-mix(in srgb, var(--pri2) 35%, transparent)
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 0;
+            background: transparent;
+            color: var(--mut);
+            display: inline-grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background-color .15s, color .15s
+        }
+
+        .icon-btn:hover {
+            background: var(--pri2);
+            color: var(--pri)
+        }
+
+        @media(hover:hover) {
+            .card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 28px rgba(3, 105, 161, .16)
+            }
+
+            .tile:hover {
+                transform: translateY(-3px)
+            }
+
+            .btn:hover {
+                filter: brightness(1.06)
+            }
+        }
+
+        @media(max-width:560px) {
+            #ttl span.tname {
+                display: none
+            }
+
+            .wt b {
+                max-width: 95px
+            }
+        }
+
+        @media(max-width:360px) {
+            .tiles {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(min-width:900px) {
+            main {
+                max-width: 1100px
+            }
+
+            #dl,
+            #al {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+                gap: 14px;
+                align-items: start
+            }
+
+            #dl .card,
+            #al .card {
+                margin: 0
+            }
+
+            .tiles {
+                grid-template-columns: repeat(6, 1fr)
+            }
+
+            nav {
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+                width: min(600px, 92vw)
+            }
+
+            #m {
+                align-items: center
+            }
+
+            #m>div {
+                border-radius: 26px;
+                max-width: 640px
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                padding: 0 !important
+            }
+
+            header,
+            nav,
+            #v,
+            .toast,
+            .no-print {
+                display: none !important
+            }
+
+            #m {
+                position: static !important;
+                display: block !important;
+                background: #fff !important;
+                backdrop-filter: none !important;
+                padding: 0 !important
+            }
+
+            #m>div {
+                max-width: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                background: #fff !important;
+                color: #000 !important;
+                padding: 0 !important;
+                border-radius: 0 !important
+            }
+
+            .print-doc {
+                border: 1px solid #333 !important;
+                border-radius: 0 !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 id="ttl"><span class="lg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                </svg></span><span class="tname">SebaBook</span></h1>
+        <div id="who"></div>
+        <span id="hb"></span>
+    </header>
+    <aside class="demo-banner" role="note">
+        <strong>Public demo only — not for clinical use.</strong>
+        Data is stored in this browser. Use fictional details only; never enter real patient or payment information.
+    </aside>
+    <main id="v"></main>
+    <nav id="nv"></nav>
+    <div id="m" onclick="if(event.target==this)cm()">
+        <div id="mb"></div>
+    </div>
+
+    <script>
+        const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const dt = (o = 0) => { const d = new Date(); d.setDate(d.getDate() + o); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` };
+        const pDate = s => { if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return new Date(); const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d) };
+        const dl = i => pDate(i).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        const dlFull = i => pDate(i).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+        const dmy = i => { const d = pDate(i); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}` };
+        const fts = t => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        const SL = ['10:00 AM', '11:00 AM', '12:00 PM', '4:00 PM', '5:00 PM', '6:00 PM'];
+        const SP = ['Cardiology', 'Medicine', 'Pediatrics', 'Gynecology', 'Orthopedics', 'Dermatology'];
+        const WD = [[6, 'Sat'], [0, 'Sun'], [1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri']];
+        const ST = ['', 'Upcoming', 'Checked-in', 'Completed', 'Cancelled', 'No-show'];
+        const VT = ['New', 'Follow-up', 'Report', 'Emergency'];
+        const PM = ['Pay at hospital', 'Cash', 'bKash', 'Nagad', 'Card'];
+        const RL = { p: 'Patient', d: 'Doctor', a: 'Admin' };
+        const NV = ['home', 'docs', 'vis', 'rec', 'me'];
+
+        const P = {
+            home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+            search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+            cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+            file: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+            lock: '<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+            chart: '<path d="M5 20v-8M12 20V5M19 20v-5"/>',
+            steth: '<path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-1"/><circle cx="20" cy="12" r="2"/>',
+            moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+            sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+            auto: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/>',
+            bell: '<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>',
+            heart: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',
+            baby: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 007 0M9 9.5h.01M15 9.5h.01"/>',
+            flower: '<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 6 10.5 3 12 3s2 3 0 6.5zM14.5 12c3.5-2 6.5-1.5 6.5 0s-3 2-6.5 0zM12 14.5c2 3.5 1.5 6.5 0 6.5s-2-3 0-6.5zM9.5 12C6 14 3 13.5 3 12s3-2 6.5 0z"/>',
+            bone: '<path d="M9 15l6-6"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/>',
+            drop: '<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>',
+            check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+            star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+            pin: '<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+            out: '<path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3"/><path d="M16 8l4 4-4 4M20 12H9"/>',
+            edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+            trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+            plus: '<path d="M12 5v14M5 12h14"/>',
+            users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2.2.5 3.5 2.3 3.5 6"/>',
+            cog: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h.09a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.09a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>',
+            dl: '<path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>',
+            ul: '<path d="M12 15V3M7 8l5-5 5 5M5 20h14"/>',
+            prt: '<path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',
+            copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',
+            shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>',
+            eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/>',
+            clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+            info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+            hash: '<path d="M5 7h5M5 12h3M5 17h5M15 4v16M12 16l3 4 3-4"/>',
+            pulse: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/><path d="M8 11h2l1.5-2.5 2 5 1.5-2.5H17"/>',
+            userPlus: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M19 8v6M16 11h6"/>'
+        };
+        const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ''}</svg>`;
+
+        const defaultCfg = () => ({
+            cn: 'SebaBook Demo Clinic',
+            ct: 'Fictional clinic portal — public demo only',
+            cp: 'Demo only',
+            ca: 'Fictional demo address, Dhaka',
+            cur: '৳',
+            apin: '1234',
+            dpin: '1234',
+            sms: 'Dear {patient}, your appointment ({booking}, Serial #{serial}) with {doctor} is confirmed for {date} at {time}. Venue: {clinic}.',
+            note: 'Please arrive 15 minutes before your scheduled time. Bring your identification and any relevant medical documents.',
+            lastBk: null,
+            bkCount: 0
+        });
+
+        const seed = (clean = false) => clean ? {
+            role: null, pid: 0, doc: 0, sz: 0, th: 0, tour: 0, n: 100,
+            cfg: defaultCfg(),
+            docs: [], pts: [], ap: [], rc: [], nt: [], lg: [], cs: { docs: 1, fam: 0 }
+        } : {
+            role: null, pid: 1, doc: 1, sz: 0, th: 0, tour: 1, n: 100,
+            cfg: defaultCfg(),
+            docs: [
+                { id: 1, n: 'Dr. Demo One', q: 'Fictional demo profile — credentials not verified', s: 'Cardiology', h: 'SebaBook Demo Clinic', l: 'Dhanmondi', rm: 'Room 302', exp: 11, f: 1000, ff: 600, a: [0, 1, 2, 3], w: [6, 0, 1, 2, 3, 4], sl: SL.join(', '), ac: true, off: [] },
+                { id: 2, n: 'Dr. Demo Two', q: 'Fictional demo profile — credentials not verified', s: 'Medicine', h: 'SebaBook Demo Clinic', l: 'Uttara', rm: 'Room 105', exp: 9, f: 700, ff: 400, a: [1, 2, 3], w: [6, 0, 1, 2, 3, 4], sl: SL.join(', '), ac: true, off: [] },
+                { id: 3, n: 'Dr. Demo Three', q: 'Fictional demo profile — credentials not verified', s: 'Pediatrics', h: 'SebaBook Demo Clinic', l: 'Dhanmondi', rm: 'Room 204', exp: 10, f: 800, ff: 500, a: [0, 2, 3], w: [6, 0, 1, 2, 3, 4], sl: SL.join(', '), ac: true, off: [] },
+                { id: 4, n: 'Dr. Demo Four', q: 'Fictional demo profile — credentials not verified', s: 'Orthopedics', h: 'SebaBook Demo Clinic', l: 'Mirpur', rm: 'Room 401', exp: 14, f: 1200, ff: 700, a: [1, 3], w: [6, 0, 1, 2, 3, 4], sl: SL.join(', '), ac: true, off: [] },
+                { id: 5, n: 'Dr. Demo Five', q: 'Fictional demo profile — credentials not verified', s: 'Gynecology', h: 'SebaBook Demo Clinic', l: 'Uttara', rm: 'Room 210', exp: 12, f: 900, ff: 550, a: [0, 1, 2], w: [6, 0, 1, 2, 3, 4], sl: SL.join(', '), ac: true, off: [] },
+                { id: 6, n: 'Dr. Demo Six', q: 'Fictional demo profile — credentials not verified', s: 'Dermatology', h: 'SebaBook Demo Clinic', l: 'Mirpur', rm: 'Room 112', exp: 7, f: 600, ff: 400, a: [0, 1, 2, 3], w: [6, 0, 1, 2, 3, 4], sl: SL.join(', '), ac: true, off: [] }
+            ],
+            pts: [
+                { id: 1, n: 'Demo Patient One', ph: '01000000000', age: 38, gn: 'Male', bg: 'B+', ad: 'Fictional demo address', rem: '', em: '', al: 'Sample allergy', ch: 'Sample condition', meds: 'Sample medication', surg: 'Sample surgery history', fh: 'Sample family history', cs: { docs: 1, fam: 0 } },
+                { id: 2, n: 'Demo Patient Two', ph: '01000000001', age: 62, gn: 'Female', bg: 'O+', ad: 'Fictional demo address', rem: '', em: '', al: '', ch: 'Sample condition', meds: 'Sample medication', surg: 'None', fh: 'Sample family history', cs: { docs: 1, fam: 1 } }
+            ],
+            ap: [
+                { id: 1, pid: 1, did: 1, d: dt(0), t: '11:00 AM', vt: 'New', fee: 1000, disc: 0, pay: 'Pay at hospital', paid: 0, tx: '', st: 'Upcoming', tok: 1, by: 'Patient', r: 'Sample appointment for demo only', nt: '', ca: Date.now() - 864e5 },
+                { id: 2, pid: 2, did: 2, d: dt(2), t: '10:00 AM', vt: 'Follow-up', fee: 400, disc: 0, pay: 'bKash', paid: 1, tx: 'DEMO-REFERENCE', st: 'Upcoming', tok: 1, by: 'Admin', r: 'Sample follow-up for demo only', nt: 'Fictional sample note', ca: Date.now() - 432e5 }
+            ],
+            rc: [
+                { id: 1, t: 'Sample Lab Report', k: 'Report', pid: 1, did: 2, d: dt(-14), x: 'Fictional sample data for interface demonstration only. Not a real diagnostic result.' }
+            ],
+            nt: [
+                { m: 'Welcome to the SebaBook demo. Sample data only.', p: 1, t: Date.now() - 36e5 }
+            ],
+            lg: [
+                { t: Date.now() - 36e5, u: 'System', m: 'SebaBook clinic portal initialized', cat: 'System' }
+            ],
+            cs: { docs: 1, fam: 0 }
+        };
+
+        function migrate(raw) {
+            const base = seed(false);
+            const s = raw && typeof raw === 'object' ? raw : base;
+            s.cfg = Object.assign(defaultCfg(), s.cfg || {});
+            s.docs = Array.isArray(s.docs) ? s.docs : base.docs;
+            s.pts = Array.isArray(s.pts) ? s.pts : base.pts;
+            s.ap = Array.isArray(s.ap) ? s.ap : [];
+            s.rc = Array.isArray(s.rc) ? s.rc : [];
+            s.nt = Array.isArray(s.nt) ? s.nt : [];
+            s.lg = Array.isArray(s.lg) ? s.lg : [];
+            s.cs = s.cs || { docs: 1, fam: 0 };
+            s.n = Math.max(Number(s.n) || 10, 100);
+            s.docs.forEach(d => {
+                d.w = Array.isArray(d.w) && d.w.length ? d.w : [6, 0, 1, 2, 3, 4];
+                d.sl = d.sl || SL.join(', ');
+                d.off = Array.isArray(d.off) ? d.off : [];
+                d.q = d.q || '';
+                d.rm = d.rm || '';
+                d.exp = Number(d.exp) || 8;
+                d.f = Number(d.f) || 800;
+                d.ff = Number(d.ff) || Math.round(d.f * 0.6);
+                if (d.ac === undefined) d.ac = true;
+                s.n = Math.max(s.n, (d.id || 0) + 1);
+            });
+            s.pts.forEach(p => {
+                p.gn = p.gn || ''; p.em = p.em || ''; p.al = p.al || ''; p.ch = p.ch || '';
+                p.meds = p.meds || ''; p.surg = p.surg || ''; p.fh = p.fh || ''; p.rem = p.rem || '';
+                p.cs = p.cs || { docs: s.cs.docs ?? 1, fam: s.cs.fam ?? 0 };
+                s.n = Math.max(s.n, (p.id || 0) + 1);
+            });
+            s.ap.forEach(a => {
+                a.pid = a.pid || (s.pts[0] ? s.pts[0].id : 1);
+                a.vt = a.vt || 'New';
+                const docFee = (s.docs.find(d => d.id == a.did) || {}).f || 0;
+                a.fee = a.fee !== undefined ? Number(a.fee) : docFee;
+                a.disc = Number(a.disc) || 0;
+                a.tx = a.tx || '';
+                a.by = a.by || 'Patient';
+                a.nt = a.nt || '';
+                a.tok = Number(a.tok) || 1;
+                a.ca = a.ca || Date.now();
+                s.n = Math.max(s.n, (a.id || 0) + 1);
+            });
+            s.rc.forEach(r => {
+                r.pid = r.pid || (s.pts[0] ? s.pts[0].id : 1);
+                s.n = Math.max(s.n, (r.id || 0) + 1);
+            });
+            s.nt = s.nt.map(n => typeof n === 'string' ? { m: n, p: s.pts[0] ? s.pts[0].id : 1, t: Date.now() } : n);
+            if (s.role === 'p' && !s.pts.some(p => p.id == s.pid)) s.pid = s.pts[0] ? s.pts[0].id : 0;
+            if (s.role === 'd' && !s.docs.some(d => d.id == s.doc)) s.doc = s.docs[0] ? s.docs[0].id : 0;
+            return s;
+        }
+
+        let S;
+        try {
+            const raw = localStorage.getItem('sb1');
+            S = migrate(raw ? JSON.parse(raw) : null);
+        } catch (e) { S = seed(false) }
+
+        const sv = () => {
+            try { localStorage.setItem('sb1', JSON.stringify(S)); return true }
+            catch (e) { toast('Storage limit warning! Please download a backup and clear old logs.'); return false }
+        };
+
+        let V = 'home', F = { q: '', sp: '', day: '', fee: '', sort: 'rec' }, Q = { sys: 'bkp', dst: 'Today', ast: '', adoc: '', apd: '', apay: '' }, B = null, AB = null, RESTORE_CANDIDATE = null;
+
+        function toast(m) {
+            const t = document.createElement('div');
+            t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m;
+            document.body.appendChild(t); setTimeout(() => t.remove(), 3100);
+        }
+        window.alert = toast;
+
+        const cur = () => S.cfg.cur || '৳';
+        const ini = n => (String(n || 'U').replace(/^Dr\.?\s*/i, '').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('') || 'U').toUpperCase();
+        const dn = id => S.docs.find(d => d.id == id) || { id: 0, n: 'Removed Doctor', s: '', h: S.cfg.cn, l: '', f: 0, ff: 0, rm: '', q: '', w: [6, 0, 1, 2, 3, 4], sl: SL.join(', '), off: [], a: [] };
+        const pt = id => S.pts.find(p => p.id == (id || S.pid)) || { id: 0, n: 'Walk-in / Unknown', ph: '', age: '', gn: '', bg: '', ad: '', rem: '', em: '', al: '', ch: '', cs: { docs: 1, fam: 0 } };
+        const sls = d => (d.sl || SL.join(',')).split(',').map(s => s.trim()).filter(Boolean);
+        const netFee = a => Math.max(0, (Number(a.fee !== undefined ? a.fee : dn(a.did).f) || 0) - (Number(a.disc) || 0));
+        const bkNo = a => 'SB-' + (1000 + Number(a.id || 0));
+        const tg = s => s == 'Upcoming' ? 'w' : s == 'Checked-in' ? 'info' : s == 'Completed' ? 'ok' : 'x';
+        const MA = () => S.ap.filter(a => a.pid == S.pid);
+        const MR = () => S.rc.filter(r => r.pid == S.pid);
+        const taken = (did, d, t, ex) => S.ap.some(a => a.did == did && a.d == d && a.t == t && a.st != 'Cancelled' && a.st != 'No-show' && a.id != ex);
+        const nextTok = (did, d) => S.ap.filter(a => a.did == did && a.d == d && a.st != 'Cancelled').length + 1;
+        const isOff = (d, dateStr) => (d.off || []).includes(dateStr);
+        const isWorkDay = (d, dateStr) => (d.w || []).includes(pDate(dateStr).getDay());
+        const push = (m, p) => { S.nt.unshift({ m, p: p || S.pid, t: Date.now() }); S.nt = S.nt.slice(0, 120) };
+        const nm = () => S.role == 'p' ? pt().n : S.role == 'd' ? dn(S.doc).n : 'Hospital Admin';
+
+        function logA(m, cat = 'General') {
+            S.lg.unshift({ t: Date.now(), u: (S.role ? RL[S.role] + ': ' : 'System: ') + (S.role ? nm() : 'System'), m, cat });
+            S.lg = S.lg.slice(0, 200);
+            sv();
+        }
+
+        function recalc() {
+            S.docs.forEach(d => {
+                d.a = [];
+                for (let i = 0; i < 21 && d.a.length < 7; i++) {
+                    const ds = dt(i);
+                    if (isWorkDay(d, ds) && !isOff(d, ds)) d.a.push(i);
+                }
+            });
+        }
+
+        function cm() { $('#m').classList.remove('s') }
+        function md(h, hideClose = false) {
+            $('#mb').innerHTML = h + (hideClose ? '' : `<p class="no-print"><button class="btn o" onclick="cm()">Close</button></p>`);
+            $('#m').classList.add('s');
+        }
+        function ask(m, f, l = 'Yes, continue') {
+            window.ASK = f;
+            md(`<h2>Confirm action</h2><p>${m}</p><div class="row"><button class="btn d" onclick="cm();ASK()">${esc(l)}</button><button class="btn o" onclick="cm()">Cancel</button></div>`, true);
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#m').classList.contains('s')) cm() });
+
+        function go(v) { V = v; render() }
+        function th() { S.th = !S.th ? 'dark' : S.th == 'dark' ? 'light' : 0; sv(); render() }
+        const TB = () => `<button class="hb-th is-${S.th || 'auto'}" onclick="th()" aria-label="Switch theme" title="Theme: ${S.th || 'auto'}">${ic(S.th == 'dark' ? 'moon' : S.th == 'light' ? 'sun' : 'auto')}</button>`;
+        function sz() { S.sz = (S.sz + 1) % 3; sv(); render() }
+        function out() { logA('Signed out', 'Auth'); S.role = null; V = 'home'; sv(); render() }
+
+        function who() {
+            const e = $('#who');
+            if (!S.role) { e.innerHTML = ''; return }
+            const n = nm();
+            e.innerHTML = `<span class="av2">${esc(ini(n))}</span><span class="wt"><b>${esc(n)}</b><small class="role-${S.role}">${RL[S.role]}</small></span>`;
+        }
+
+        function render() {
+            recalc();
+            document.documentElement.style.setProperty('--z', [1, 1.14, 1.28][S.sz || 0]);
+            if (S.th) document.documentElement.dataset.theme = S.th; else delete document.documentElement.dataset.theme;
+            $('.tname').textContent = S.cfg.cn || 'SebaBook';
+            const r = S.role, nv = $('#nv'), v = $('#v'), ncnt = r == 'p' ? S.nt.filter(n => n.p == S.pid).length : 0;
+            $('#hb').innerHTML = TB() + (r ? `<button class="hb-sz${S.sz ? ' on' : ''}" onclick="sz()" aria-label="Text size" title="Text size">Aa</button>${r == 'p' ? `<button class="hb-bell${ncnt ? ' has' : ''}" onclick="bell()" aria-label="Notifications" title="Notifications">${ic('bell')}<span class="hb-cnt">${ncnt}</span></button>` : ''}<button class="hb-out" onclick="out()" aria-label="Log out" title="Log out">${ic('out')}</button>` : '');
+            if (!r) { nv.innerHTML = ''; v.innerHTML = login(); who(); return }
+            const N = r == 'p' ? [['home', 'home', 'Home'], ['docs', 'search', 'Doctors'], ['vis', 'cal', 'Visits'], ['rec', 'file', 'Records'], ['me', 'lock', 'Privacy']] :
+                r == 'd' ? [['dsch', 'cal', 'Schedule']] :
+                    [['adm', 'chart', 'Overview'], ['aap', 'cal', 'Visits'], ['adoc', 'steth', 'Doctors'], ['apt', 'users', 'Patients'], ['asys', 'cog', 'Clinic & Data']];
+            if (!N.some(n => n[0] == V)) V = N[0][0];
+            nv.innerHTML = N.map(n => `<button class="${V == n[0] ? 'on' : ''}" title="${n[2]}" onclick="go('${n[0]}')"><b>${ic(n[1])}</b>${n[2]}</button>`).join('');
+            v.innerHTML = VW[V]();
+            who();
+            window.scrollTo(0, 0);
+        }
+
+        /* ---------------- AUTH & REGISTRATION ---------------- */
+        function login() {
+            const hasPts = S.pts.length > 0, hasDocs = S.docs.length > 0;
+            return `<div class="hero">
+    <h2>${esc(S.cfg.cn)}</h2>
+    <p>${esc(S.cfg.ct)} · ${esc(S.cfg.cp)}</p>
+  </div>
+  <div class="card">
+    <h3>Sign in to Portal</h3>
+    <p class="mut">Demo PIN: 1234. This is not secure authentication.</p>
+    <label for="ro">I am signing in as</label>
+    <select id="ro" onchange="lr()">
+      <option value="p">Patient</option>
+      <option value="d">Doctor</option>
+      <option value="a">Hospital Admin</option>
+    </select>
+    <div id="lp">
+      ${hasPts ? `<label for="pp0">Select patient account</label>
+      <select id="pp0">${S.pts.map(p => `<option value="${p.id}">${esc(p.n)} (${esc(p.ph)})</option>`).join('')}</select>
+      <p class="mut" style="margin:6px 0">New here? <button type="button" class="btn o sm" onclick="regModal()">Register as new patient</button></p>`:
+                    `<div class="warn">No patients registered yet. <button type="button" class="btn sm" onclick="regModal()">Create patient account</button></div>`}
+    </div>
+    <div id="dsel" style="display:none">
+      ${hasDocs ? `<label for="dd">Select doctor</label>
+      <select id="dd">${S.docs.map(d => `<option value="${d.id}">${esc(d.n)} (${esc(d.s)})</option>`).join('')}</select>` :
+                    `                    <div class="warn">No doctors configured yet. Sign in as Admin to add doctors.</div>`}
+    </div>
+    <label for="otp" id="pinlbl">Verification PIN / Code</label>
+    <input id="otp" type="password" inputmode="numeric" maxlength="10" value="${S.cfg.apin === '1234' ? '1234' : ''}" placeholder="Enter PIN">
+    <div class="mut" id="pinhint" style="margin-top:4px">${S.cfg.apin === '1234' ? 'Default PIN is 1234 (changeable in Admin Settings).' : 'Enter your configured portal PIN.'}</div>
+    <p id="er" class="mut" style="color:var(--bad)" role="alert"></p>
+    <div class="row">
+      <button class="btn" onclick="doLogin()">Log in</button>
+    </div>
+  </div>`;
+        }
+        function lr() {
+            const r = $('#ro').value;
+            $('#lp').style.display = r == 'p' ? 'block' : 'none';
+            $('#dsel').style.display = r == 'd' ? 'block' : 'none';
+            const defPin = r == 'd' ? S.cfg.dpin : S.cfg.apin;
+            $('#pinhint').textContent = r == 'p' ? 'Enter 1234 to verify patient session.' : (defPin === '1234' ? 'Default PIN is 1234 (changeable in Admin Settings).' : 'Enter your configured ' + (r == 'd' ? 'Doctor' : 'Admin') + ' PIN.');
+            if ($('#otp')) $('#otp').value = r == 'p' || defPin === '1234' ? '1234' : '';
+        }
+        function doLogin() {
+            const r = $('#ro').value, pin = $('#otp').value.trim();
+            if (r == 'a' && pin !== String(S.cfg.apin)) { $('#er').textContent = 'Incorrect Admin PIN.'; return }
+            if (r == 'd') {
+                if (!S.docs.length) { $('#er').textContent = 'No doctor profiles found. Please log in as Admin first.'; return }
+                if (pin !== String(S.cfg.dpin)) { $('#er').textContent = 'Incorrect Doctor PIN.'; return }
+                S.doc = +$('#dd').value;
+            }
+            if (r == 'p') {
+                if (!S.pts.length) { $('#er').textContent = 'Please register a patient account first.'; return }
+                if (pin !== '1234' && pin !== String(S.cfg.apin)) { $('#er').textContent = 'Enter verification code 1234.'; return }
+                S.pid = +$('#pp0').value;
+            }
+            S.role = r;
+            logA('Signed in', 'Auth');
+            sv(); render();
+        }
+        function regModal() {
+            md(`<h2>New Patient Registration</h2>
+  ${pf({})}
+  <p><button class="btn" onclick="svPt(0,true)">Register & Sign in</button></p>`);
+        }
+
+        /* ---------------- PATIENT & DOCTOR VIEWS ---------------- */
+        function bell() {
+            const L = S.nt.filter(n => n.p == S.pid);
+            md('<h2>Notifications</h2>' + (L.length ? L.map(n => `<div class="card"><div>${esc(n.m)}</div>${n.t ? `<small class="mut">${fts(n.t)}</small>` : ''}</div>`).join('') : '<div class="card">No notifications yet.</div>'));
+        }
+
+        const apC = (a, act) => {
+            const d = dn(a.did), nf = netFee(a);
+            return `<div class="card">
+    <div class="row sp">
+      <div><h3>${esc(d.n)}</h3><div class="mut">${esc(d.s)} · ${esc(d.h)}${d.rm ? ' · ' + esc(d.rm) : ''}</div></div>
+      <span class="tag ${tg(a.st)}">${a.st}</span>
+    </div>
+    <p style="margin:8px 0">
+      <b>${dlFull(a.d)} at ${esc(a.t)}</b> · <span class="tag">${bkNo(a)}</span> <span class="tag">Serial #${a.tok || 1}</span><br>
+      <span class="mut">${esc(a.vt || 'New')} visit${a.r ? ' · Reason: ' + esc(a.r) : ''}</span><br>
+      <span>${esc(a.pay)} · ${a.paid ? `<b style="color:var(--ok)">Paid ${cur()}${nf}</b>${a.tx ? ' (Ref: ' + esc(a.tx) + ')' : ''}` : `Due ${cur()}${nf}`}</span>
+    </p>
+    <div class="row">
+      <button class="btn o sm" onclick="slipModal(${a.id})">${ic('prt')} Slip / Receipt</button>
+      ${act && a.st == 'Upcoming' ? `<button class="btn o sm" onclick="book(${d.id},${a.id})">Reschedule</button><button class="btn d sm" onclick="cancel(${a.id})">Cancel</button>` : ''}
+    </div>
+  </div>`;
+        };
+
+        function dlist(L) {
+            L = L.filter(d => d.ac !== false);
+            if (F.sort == 'fee') L = [...L].sort((a, b) => a.f - b.f);
+            else if (F.sort == 'early') L = [...L].sort((a, b) => (a.a[0] ?? 99) - (b.a[0] ?? 99));
+            return L.length ? L.map(d => `<div class="card dc">
+    <div class="av" style="--h:${d.id * 57 % 360}">${esc(ini(d.n))}</div>
+    <div class="row sp"><h3>${esc(d.n)}</h3><b>${cur()}${d.f}</b></div>
+    <span class="tag">${esc(d.s)}</span> ${d.q ? `<span class="mut">${esc(d.q)}</span>` : ''}
+    <div class="rt"><span>${ic('star')} <b>${(4.5 + (d.id * 3) % 5 / 10).toFixed(1)}</b></span><span>${d.exp || 8} yrs exp</span>${d.ff ? `<span>Follow-up: ${cur()}${d.ff}</span>` : ''}</div>
+    <div class="rt">${ic('pin')} ${esc(d.h)}, ${esc(d.l)}${d.rm ? ' · ' + esc(d.rm) : ''}</div>
+    <div class="rt live">${ic('cal')} ${d.a.length ? 'Next available: ' + dl(dt(d.a[0])) : 'No slots in next 21 days'}</div>
+    <button class="btn" style="width:100%;margin-top:8px" onclick="book(${d.id})" ${d.a.length ? '' : 'disabled'}>Book appointment</button>
+  </div>`).join('') : '<div class="card">No doctors match your filters. Try clearing filters.</div>';
+        }
+
+        function fl() {
+            const L = S.docs.filter(d => (!F.sp || d.s == F.sp) && (!F.q || (d.n + d.l + d.h + d.q + d.s).toLowerCase().includes(F.q.toLowerCase())) && (F.day === '' || d.a.includes(+F.day)) && (!F.fee || d.f <= +F.fee));
+            $('#dl').innerHTML = dlist(L);
+        }
+
+        function book(id, re) {
+            const old = re ? S.ap.find(a => a.id == re) : null;
+            B = { id, re: re || 0, d: null, t: null, vt: old ? old.vt : 'New', pay: old ? old.pay : 'Pay at hospital', tx: old ? old.tx : '', r: old ? old.r : '' };
+            bk();
+        }
+
+        function bk() {
+            const d = dn(B.id), pm = ['bKash', 'Nagad', 'Card', 'Pay at hospital'];
+            const feeAmt = B.vt === 'Follow-up' && d.ff ? d.ff : d.f;
+            const old = B.re ? S.ap.find(a => a.id == B.re) : null;
+            md(`<h2>${B.re ? 'Reschedule with' : 'Book'} ${esc(d.n)}</h2>
+  <p class="mut">${esc(d.s)} · ${esc(d.h)}${d.rm ? ' · ' + esc(d.rm) : ''} · Fee ${cur()}${feeAmt}</p>
+  ${old && old.paid ? `<div class="okbox">Previous payment (${cur()}${netFee(old)} via ${esc(old.pay)}) will carry over to the new slot.</div>` : ''}
+  <label>1. Visit Type</label>
+  <div class="row">${['New', 'Follow-up'].map(v => `<button class="chip ${B.vt == v ? 'on' : ''}" onclick="B.vt='${v}';bk()">${v} (${cur()}${v === 'Follow-up' && d.ff ? d.ff : d.f})</button>`).join('')}</div>
+  <label style="margin-top:10px">2. Choose a day</label>
+  <div class="grid">${d.a.length ? d.a.map(o => `<button class="chip ${B.d == dt(o) ? 'on' : ''}" onclick="B.d='${dt(o)}';B.t=null;bk()">${dl(dt(o))}</button>`).join('') : '<div class="warn">No upcoming days available.</div>'}</div>
+  <label style="margin-top:10px">3. Choose a time</label>
+  ${B.d ? `<div class="grid">${sls(d).map(t => `<button class="chip ${B.t == t ? 'on' : ''}" ${taken(d.id, B.d, t, B.re) ? 'disabled' : ''} onclick="B.t='${t}';bk()">${esc(t)}</button>`).join('')}</div>` : '<p class="mut">Pick a day first.</p>'}
+  <label for="rs" style="margin-top:10px">4. Reason for visit (optional)</label>
+  <input id="rs" maxlength="120" placeholder="e.g. chest pain, follow-up, report check" value="${esc(B.r || '')}" oninput="B.r=this.value">
+  ${old && old.paid ? '' : `<label style="margin-top:10px">5. Payment Method</label>
+  <div class="grid">${pm.map(p => `<button class="chip ${B.pay == p ? 'on' : ''}" onclick="B.pay='${p}';bk()">${p}</button>`).join('')}</div>
+  ${B.pay !== 'Pay at hospital' ? `<label for="btx">Transaction ID (optional)</label><input id="btx" placeholder="e.g. TrxID 8N4K2L..." value="${esc(B.tx || '')}" oninput="B.tx=this.value">` : ''}`}
+  <p class="no-print"><button class="btn" ${B.d && B.t ? '' : 'disabled'} onclick="conf()">${B.re ? 'Confirm Reschedule' : 'Confirm Appointment'}</button></p>`);
+        }
+
+        function conf() {
+            const d = dn(B.id);
+            if (taken(B.id, B.d, B.t, B.re)) return toast('That slot was just booked. Please pick another time.');
+            let carryPaid = 0, carryPay = B.pay, carryTx = (B.tx || '').trim(), carryFee = B.vt === 'Follow-up' && d.ff ? d.ff : d.f;
+            if (B.re) {
+                const o = S.ap.find(a => a.id == B.re);
+                if (o) {
+                    carryPaid = o.paid ? 1 : 0; carryPay = o.paid ? o.pay : B.pay; carryTx = o.paid ? o.tx : carryTx;
+                    o.st = 'Cancelled';
+                    o.nt = (o.nt ? o.nt + ' | ' : '') + 'Rescheduled';
+                }
+            }
+            const a = {
+                id: S.n++, pid: S.pid, did: B.id, d: B.d, t: B.t, vt: B.vt || 'New', fee: carryFee, disc: 0,
+                pay: carryPay, paid: carryPaid || (carryPay != 'Pay at hospital' ? 1 : 0), tx: carryTx,
+                st: 'Upcoming', tok: nextTok(B.id, B.d), by: 'Patient', r: (B.r || '').trim(), nt: '', ca: Date.now()
+            };
+            S.ap.push(a);
+            push(`Confirmed: ${d.n} on ${dl(a.d)} at ${a.t} (${bkNo(a)}, Serial #${a.tok}).`, S.pid);
+            logA(`${B.re ? 'Rescheduled' : 'Booked'} ${bkNo(a)} with ${d.n}`, 'Booking');
+            sv(); V = 'vis'; render();
+            apDetailsModal(a.id, true);
+        }
+
+        function rv(id) {
+            const r = S.rc.find(x => x.id == id);
+            if (!r) return toast('Record not found.');
+            const p = pt(r.pid), d = r.did ? dn(r.did) : null;
+            md(`<div class="print-doc">
+    <div class="row sp">
+      <div><h2 style="margin:0">${esc(S.cfg.cn)}</h2><div style="font-size:.82rem;color:#475569">${esc(S.cfg.ca)} · ${esc(S.cfg.cp)}</div></div>
+      <span class="tag">${esc(r.k)}</span>
+    </div>
+    <hr>
+    <div class="row sp"><div><b>Patient:</b> ${esc(p.n)} (${p.age ? p.age + 'y ' : ''}${esc(p.gn || '')}${p.bg ? ', ' + esc(p.bg) : ''})</div><div><b>Date:</b> ${dlFull(r.d)}</div></div>
+    ${d ? `<div><b>Doctor:</b> ${esc(d.n)} (${esc(d.s)})</div>` : ''}
+    <h3 style="margin-top:10px">${esc(r.t)}</h3>
+    <div style="white-space:pre-wrap;margin-top:6px;font-size:.95rem">${esc(r.x)}</div>
+  </div>
+  <div class="row no-print"><button class="btn" onclick="window.print()">${ic('prt')} Print / Save PDF</button></div>`);
+        }
+
+        function addOld() {
+            const t = $('#rt').value.trim();
+            if (!t) return toast('Please enter a report title.');
+            S.rc.unshift({ id: S.n++, t, k: 'Report', pid: S.pid, did: 0, d: dt(0), x: $('#rx').value.trim() || '(no notes)' });
+            logA('Patient uploaded old report: ' + t, 'Clinical');
+            sv(); toast('Report saved to your records'); render();
+        }
+
+        function fin(id) {
+            const a = S.ap.find(x => x.id == id), p = pt(a.pid);
+            md(`<h2>Complete Visit & Write Prescription</h2>
+  <p class="mut">Patient: <b>${esc(p.n)}</b> · ${dl(a.d)}, ${esc(a.t)} · ${bkNo(a)}</p>
+  ${p.al ? `<div class="alrt">ALLERGY ALERT: ${esc(p.al)}</div>` : ''}
+  ${p.ch ? `<div class="warn">Chronic Conditions: ${esc(p.ch)}</div>` : ''}
+  <label for="rx_dx">Diagnosis / Findings</label>
+  <input id="rx_dx" placeholder="e.g. Acute Bronchitis / Mild Hypertension" value="${esc(a.r || '')}">
+  <label for="rx2">Medicines & Dosage</label>
+  <textarea id="rx2" rows="5" placeholder="1. Tab. Napa 500mg — 1+0+1 for 5 days (after meal)&#10;2. ..."></textarea>
+  <label for="rx_adv">Advice & Investigations</label>
+  <textarea id="rx_adv" rows="2" placeholder="Drink plenty of fluids, CBC after 7 days..."></textarea>
+  <label for="rx_fu">Next Follow-up Date (optional)</label>
+  <input id="rx_fu" type="date" min="${dt(1)}">
+  <p class="no-print"><button class="btn" onclick="fin2(${id})">Save Prescription & Complete</button></p>`);
+        }
+
+        function fin2(id) {
+            const a = S.ap.find(x => x.id == id), med = $('#rx2').value.trim(), dx = $('#rx_dx').value.trim(), adv = $('#rx_adv').value.trim(), fu = $('#rx_fu').value;
+            if (!med && !dx) return toast('Please enter diagnosis or medicines.');
+            const body = [dx ? `Diagnosis: ${dx}` : '', med ? `\nRx:\n${med}` : '', adv ? `\nAdvice:\n${adv}` : '', fu ? `\nFollow-up: ${dlFull(fu)}` : ''].filter(Boolean).join('\n');
+            a.st = 'Completed';
+            const rec = { id: S.n++, aid: a.id, t: dx || 'Prescription (' + dl(a.d) + ')', k: 'Prescription', pid: a.pid, did: a.did, d: dt(0), x: body };
+            S.rc.unshift(rec);
+            push(`Your prescription from ${dn(a.did).n} is ready in Records.`, a.pid);
+            logA(`Completed ${bkNo(a)} & issued prescription`, 'Clinical');
+            sv(); cm(); toast('Visit completed and prescription published'); render();
+        }
+
+        function medHistBlock(pid) {
+            const p = pt(pid);
+            const visits = S.ap.filter(a => a.pid == pid && a.st != 'Cancelled').sort((a, b) => b.d.localeCompare(a.d));
+            const recs = S.rc.filter(r => r.pid == pid).sort((a, b) => b.d.localeCompare(a.d));
+            const timeline = [
+                ...visits.map(a => ({ d: a.d, kind: 'Visit (' + a.st + ')', title: dn(a.did).n + ' · ' + (dn(a.did).s || ''), sub: (a.vt || 'New') + (a.r ? ' — ' + a.r : ''), body: a.nt || '' })),
+                ...recs.map(r => ({ d: r.d, kind: r.k, title: r.t, sub: r.did ? dn(r.did).n : 'Uploaded / Lab Record', body: r.x }))
+            ].sort((a, b) => b.d.localeCompare(a.d));
+            return `<div class="print-doc">
+    <div class="row sp">
+      <div><h2 style="margin:0">${esc(p.n)} — Medical History</h2><div style="font-size:.85rem;color:#475569">${[p.age ? p.age + ' yrs' : '', p.gn, p.bg ? 'Blood ' + p.bg : '', p.ph].filter(Boolean).join(' · ')}</div>${p.rem ? `<div style="font-size:.86rem;color:#0F172A;margin-top:4px"><b>Remark:</b> ${esc(p.rem)}</div>` : ''}</div>
+      <div style="text-align:right;font-size:.82rem;color:#475569">${esc(S.cfg.cn)}<br>Generated ${dmy(dt(0))}</div>
+    </div>
+    <hr>
+    ${p.al ? `<div class="alrt">Allergies: ${esc(p.al)}</div>` : ''}
+    ${p.ch ? `<div class="warn">Chronic Conditions: ${esc(p.ch)}</div>` : ''}
+    <div class="grid" style="margin:8px 0">
+      <div><b>Current Medications:</b><div style="font-size:.88rem;color:#334155">${esc(p.meds || 'None recorded')}</div></div>
+      <div><b>Past Surgeries:</b><div style="font-size:.88rem;color:#334155">${esc(p.surg || 'None recorded')}</div></div>
+      <div><b>Family History:</b><div style="font-size:.88rem;color:#334155">${esc(p.fh || 'None recorded')}</div></div>
+    </div>
+    <hr>
+    <h3 style="margin:6px 0">Clinical Timeline (${timeline.length})</h3>
+    ${timeline.length ? timeline.map(item => `<div style="padding:8px 0;border-bottom:1px dashed #CBD5E1">
+      <div class="row sp"><b>${esc(item.title)}</b><span class="tag">${esc(item.kind)} · ${dmy(item.d)}</span></div>
+      ${item.sub ? `<div style="font-size:.84rem;color:#475569">${esc(item.sub)}</div>` : ''}
+      ${item.body ? `<div style="white-space:pre-wrap;font-size:.88rem;margin-top:4px">${esc(item.body)}</div>` : ''}
+    </div>`).join('') : '<p style="font-size:.88rem;color:#475569">No visits or medical records yet.</p>'}
+  </div>`;
+        }
+
+        function hist(pid) {
+            const p = pt(pid), allow = S.role !== 'd' || (p.cs ? p.cs.docs : S.cs.docs);
+            if (!allow) {
+                return md(`<h2>${esc(p.n)} — Medical History</h2><div class="card">This patient has disabled record sharing with doctors.</div>`);
+            }
+            md(`${medHistBlock(pid)}
+  <div class="row no-print">
+    <button class="btn" onclick="window.print()">${ic('prt')} Print / Save PDF</button>
+    ${S.role === 'p' ? `<button class="btn o" onclick="cm();go('me')">${ic('edit')} Update Medical Info</button>` :
+                    S.role === 'a' ? `<button class="btn o" onclick="ptForm(${p.id})">${ic('edit')} Edit Medical Info</button>` : ''}
+  </div>`);
+        }
+
+        /* ---------------- APPOINTMENT DETAILS, SLIP & SMS HELPERS ---------------- */
+        function apDetailsModal(id, fromBooking = false) {
+            const a = S.ap.find(x => x.id == id); if (!a) return;
+            const d = dn(a.did), p = pt(a.pid), nf = netFee(a);
+            const reasonTxt = a.r || (a.vt === 'Follow-up' ? 'Follow-up' : 'New Issue');
+            const locTxt = [d.l || d.h, d.rm].filter(Boolean).join(' · ');
+            const impNote = S.cfg.note || defaultCfg().note;
+            md(`<div class="det-top">
+    <div class="det-chk">${ic('check')}</div>
+    <h2 style="margin:0">Appointment Details</h2>
+    <div class="mut">${fromBooking ? 'Your appointment is confirmed' : 'Your appointment information'} · <span class="tag ${tg(a.st)}">${esc(a.st)}</span></div>
+  </div>
+  <div class="det-grid">
+    <div class="det-item"><span class="det-ico">${ic('hash')}</span><div><div class="det-lbl">Serial No.</div><div class="det-val">#${a.tok || 1} <span class="mut" style="font-weight:400">(${bkNo(a)})</span></div></div></div>
+    <div class="det-item"><span class="det-ico">${ic('pulse')}</span><div><div class="det-lbl">Reason</div><div class="det-val">${esc(reasonTxt)}</div></div></div>
+    <div class="det-item"><span class="det-ico">${ic('clock')}</span><div><div class="det-lbl">Time</div><div class="det-val">${esc(a.t)}</div></div></div>
+    <div class="det-item"><span class="det-ico">${ic('userPlus')}</span><div><div class="det-lbl">Doctor</div><div class="det-val">${esc(d.n)}</div></div></div>
+    <div class="det-item"><span class="det-ico">${ic('cal')}</span><div><div class="det-lbl">Date</div><div class="det-val">${dmy(a.d)}</div></div></div>
+    <div class="det-item"><span class="det-ico">${ic('pin')}</span><div><div class="det-lbl">Location</div><div class="det-val">${esc(locTxt || S.cfg.cn)}</div></div></div>
+  </div>
+  <div class="note-box">
+    ${ic('info')}
+    <div><b>Important Note</b><div class="mut" style="color:var(--ink);opacity:.85;margin-top:2px">${esc(impNote)}</div></div>
+  </div>
+  ${S.role === 'p' ? `
+    <div class="det-acts no-print">
+      <button class="btn o" onclick="cm();go('vis')">View My Appointments</button>
+      <button class="btn" onclick="cm();go('docs')">Find Another Doctor</button>
+    </div>
+    <div class="row no-print" style="margin-top:10px;justify-content:center">
+      <button class="btn o sm" onclick="slipModal(${a.id})">${ic('prt')} Receipt / Print (${a.paid ? 'Paid ' + cur() + nf : 'Due ' + cur() + nf})</button>
+      ${a.st == 'Upcoming' ? `<button class="btn o sm" onclick="book(${d.id},${a.id})">Reschedule</button><button class="btn d sm" onclick="cancel(${a.id})">Cancel</button>` : ''}
+    </div>
+  ` : S.role === 'a' ? `
+    <div class="det-acts no-print">
+      <button class="btn o" onclick="slipModal(${a.id})">${ic('prt')} Print / Receipt (${a.paid ? 'Paid' : 'Due ' + cur() + nf})</button>
+      <button class="btn" onclick="cm();abk()">${ic('plus')} Book Another</button>
+    </div>
+    <div class="row no-print" style="margin-top:10px;justify-content:center">
+      <button class="btn o sm" onclick="editApModal(${a.id})">${ic('edit')} Edit Appointment</button>
+      <button class="btn o sm" onclick="copySms(${a.id})">${ic('copy')} Copy SMS</button>
+    </div>
+  ` : `
+    <div class="det-acts no-print">
+      <button class="btn o" onclick="hist(${p.id})">Patient History</button>
+      ${(a.st == 'Upcoming' || a.st == 'Checked-in') ? `<button class="btn" onclick="fin(${a.id})">Complete & Write Rx</button>` : `<button class="btn" onclick="slipModal(${a.id})">${ic('prt')} Print Slip</button>`}
+    </div>
+  `}<p class="no-print" style="text-align:center;margin-bottom:0"><button class="btn o sm" onclick="cm()">Close</button></p>`, true);
+        }
+
+        function slipModal(id, title = 'Appointment Slip & Receipt') {
+            const a = S.ap.find(x => x.id == id); if (!a) return;
+            const d = dn(a.did), p = pt(a.pid), nf = netFee(a);
+            md(`<h2 class="no-print"><span class="ok-ic">${ic('check')}</span> ${esc(title)}</h2>
+  <div class="print-doc">
+    <div class="row sp">
+      <div><h2 style="margin:0">${esc(S.cfg.cn)}</h2><div style="font-size:.82rem;color:#475569">${esc(S.cfg.ca)} · Tel: ${esc(S.cfg.cp)}</div></div>
+      <div style="text-align:right"><b>${bkNo(a)}</b><br><span style="font-size:.85rem">Serial #${a.tok || 1}</span></div>
+    </div>
+    <hr>
+    <div class="row sp">
+      <div><b>Patient:</b> ${esc(p.n)}<br><span style="font-size:.85rem">Mobile: ${esc(p.ph)} · ${p.age ? p.age + 'y ' : ''}${esc(p.bg || '')}</span></div>
+      <div style="text-align:right"><b>Status:</b> ${esc(a.st)}<br><span style="font-size:.85rem">Type: ${esc(a.vt || 'New')} (${esc(a.by || 'Patient')})</span></div>
+    </div>
+    <hr>
+    <div><b>Doctor:</b> ${esc(d.n)} (${esc(d.s)})</div>
+    <div style="font-size:.88rem">${esc(d.h)}${d.rm ? ' · ' + esc(d.rm) : ''}</div>
+    <div style="margin-top:6px"><b>Schedule:</b> ${dlFull(a.d)} at ${esc(a.t)}</div>
+    ${a.r ? `<div style="font-size:.88rem"><b>Reason:</b> ${esc(a.r)}</div>` : ''}
+    ${a.nt ? `<div style="font-size:.88rem"><b>Note:</b> ${esc(a.nt)}</div>` : ''}
+    <hr>
+    <div class="row sp">
+      <div>Consultation Fee: ${cur()}${a.fee !== undefined ? a.fee : d.f}${a.disc ? `<br>Discount: -${cur()}${a.disc}` : ''}<br><b>Net Payable: ${cur()}${nf}</b></div>
+      <div style="text-align:right"><b>${a.paid ? 'PAID' : 'PAYMENT DUE'}</b><br><span style="font-size:.85rem">${esc(a.pay)}${a.tx ? ' · ' + esc(a.tx) : ''}</span></div>
+    </div>
+  </div>
+  <div class="row no-print">
+    <button class="btn" onclick="window.print()">${ic('prt')} Print / Save PDF</button>
+    <button class="btn o" onclick="copySms(${a.id})">${ic('copy')} Copy SMS Reminder</button>
+  </div>`);
+        }
+
+        function copySms(id) {
+            const a = S.ap.find(x => x.id == id); if (!a) return;
+            const d = dn(a.did), p = pt(a.pid);
+            const txt = (S.cfg.sms || defaultCfg().sms)
+                .replaceAll('{patient}', p.n).replaceAll('{doctor}', d.n)
+                .replaceAll('{date}', dlFull(a.d)).replaceAll('{time}', a.t)
+                .replaceAll('{serial}', a.tok || 1).replaceAll('{clinic}', S.cfg.cn)
+                .replaceAll('{booking}', bkNo(a));
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => toast('SMS reminder copied to clipboard!')).catch(() => prompt('Copy SMS reminder:', txt));
+            } else prompt('Copy SMS reminder:', txt);
+        }
+
+        /* ---------------- ADMIN APPOINTMENT BOOKING & ACTIONS ---------------- */
+        function abk(prefill = {}) {
+            const activeDocs = S.docs.filter(d => d.ac !== false);
+            if (!activeDocs.length) return toast('Add at least one active doctor first.');
+            const doc = prefill.did ? dn(prefill.did) : activeDocs[0];
+            AB = {
+                mode: S.pts.length ? 'ex' : 'new',
+                pid: prefill.pid || (S.pts[0] ? S.pts[0].id : 0),
+                pq: '',
+                np: { n: '', ph: '', age: '', gn: 'Male', bg: 'B+', ad: '' },
+                did: doc.id,
+                d: dt(0),
+                t: sls(doc)[0] || '10:00 AM',
+                customT: '',
+                vt: 'New',
+                fee: doc.f,
+                disc: 0,
+                pay: 'Cash',
+                paid: true,
+                tx: '',
+                r: '',
+                nt: '',
+                by: 'Admin'
+            };
+            abkRender();
+        }
+
+        function abkRender() {
+            const d = dn(AB.did), slots = sls(d), net = Math.max(0, (+AB.fee || 0) - (+AB.disc || 0));
+            const q = (AB.pq || '').toLowerCase();
+            const fPts = S.pts.filter(p => !q || (p.n + p.ph).toLowerCase().includes(q));
+            const offDay = isOff(d, AB.d), nonWork = !isWorkDay(d, AB.d);
+            md(`<h2>Book Appointment (Admin Desk)</h2>
+  <div class="seg">
+    <button class="${AB.mode == 'ex' ? 'on' : ''}" onclick="AB.mode='ex';abkRender()" ${S.pts.length ? '' : 'disabled'}>Existing Patient (${S.pts.length})</button>
+    <button class="${AB.mode == 'new' ? 'on' : ''}" onclick="AB.mode='new';abkRender()">+ New Walk-in Patient</button>
+  </div>
+  ${AB.mode == 'ex' ? `
+    <label for="ab_pq">Filter Patient</label>
+    <input id="ab_pq" type="search" placeholder="Type name or mobile..." value="${esc(AB.pq)}" oninput="AB.pq=this.value;const fq=this.value.toLowerCase(),fp=S.pts.filter(p=>!fq||(p.n+p.ph).toLowerCase().includes(fq));if(fp.length&&!fp.some(p=>p.id==AB.pid))AB.pid=fp[0].id;$('#ab_pid').innerHTML=fp.length?fp.map(p=>'<option value=&quot;'+p.id+'&quot; '+(AB.pid==p.id?'selected':'')+'>'+esc(p.n)+' · '+esc(p.ph)+(p.al?' (Allergy: '+esc(p.al)+')':'')+'</option>').join(''):'<option value=&quot;0&quot;>No matching patients</option>'">
+    <label for="ab_pid">Select Patient</label>
+    <select id="ab_pid" onchange="AB.pid=+this.value">
+      ${fPts.length ? fPts.map(p => `<option value="${p.id}" ${AB.pid == p.id ? 'selected' : ''}>${esc(p.n)} · ${esc(p.ph)}${p.al ? ' (Allergy: ' + esc(p.al) + ')' : ''}</option>`).join('') : '<option value="0">No matching patients</option>'}
+    </select>
+  `: `
+    <div class="card" style="margin-bottom:8px">
+      <div class="grid">
+        <div><label for="np_n">Full Name *</label><input id="np_n" value="${esc(AB.np.n)}" oninput="AB.np.n=this.value" placeholder="Patient name"></div>
+        <div><label for="np_ph">Mobile *</label><input id="np_ph" inputmode="tel" value="${esc(AB.np.ph)}" oninput="AB.np.ph=this.value" placeholder="01XXXXXXXXX"></div>
+      </div>
+      <div class="grid">
+        <div><label for="np_age">Age</label><input id="np_age" type="number" min="0" max="120" value="${esc(AB.np.age)}" oninput="AB.np.age=this.value"></div>
+        <div><label for="np_gn">Gender</label><select id="np_gn" onchange="AB.np.gn=this.value">${['Male', 'Female', 'Other'].map(g => `<option ${AB.np.gn == g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+        <div><label for="np_bg">Blood</label><select id="np_bg" onchange="AB.np.bg=this.value">${['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(b => `<option ${AB.np.bg == b ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
+      </div>
+    </div>
+  `}
+  <div class="grid">
+    <div>
+      <label for="ab_did">Doctor</label>
+      <select id="ab_did" onchange="AB.did=+this.value;const nd=dn(AB.did);AB.fee=AB.vt==='Follow-up'&&nd.ff?nd.ff:nd.f;AB.t=sls(nd)[0]||'';abkRender()">
+        ${S.docs.filter(x => x.ac !== false).map(x => `<option value="${x.id}" ${AB.did == x.id ? 'selected' : ''}>${esc(x.n)} (${esc(x.s)}) - ${cur()}${x.f}</option>`).join('')}
+      </select>
+    </div>
+    <div>
+      <label for="ab_d">Appointment Date</label>
+      <input id="ab_d" type="date" value="${AB.d}" onchange="AB.d=this.value;abkRender()">
+    </div>
+  </div>
+  <div class="row" style="margin-top:6px">
+    ${[0, 1, 2, 3].map(o => `<button type="button" class="chip ${AB.d == dt(o) ? 'on' : ''}" onclick="AB.d='${dt(o)}';abkRender()">${o == 0 ? 'Today' : o == 1 ? 'Tomorrow' : dl(dt(o))}</button>`).join('')}
+  </div>
+  ${offDay ? `<div class="alrt">Notice: ${esc(d.n)} has marked ${dl(AB.d)} as a Leave Date (Admin can still override).</div>` :
+                    nonWork ? `<div class="warn">Notice: ${dl(AB.d)} is outside ${esc(d.n)}'s regular days (Admin override active).</div>` : ''}
+  <label style="margin-top:8px">Time Slot (Current queue on ${dl(AB.d)}: ${nextTok(d.id, AB.d) - 1} booked)</label>
+  <div class="grid">
+    ${slots.map(t => { const tk = taken(d.id, AB.d, t, 0); return `<button type="button" class="chip ${AB.t == t && !AB.customT ? 'on' : ''}" onclick="AB.t='${t}';AB.customT='';abkRender()">${esc(t)}${tk ? ' (Booked)' : ''}</button>` }).join('')}
+  </div>
+  <div class="grid" style="margin-top:6px">
+    <div><label for="ab_ct">Or Custom Walk-in / Override Time</label><input id="ab_ct" placeholder="e.g. 11:30 AM (Walk-in)" value="${esc(AB.customT)}" oninput="AB.customT=this.value"></div>
+    <div><label for="ab_vt">Visit Type</label><select id="ab_vt" onchange="AB.vt=this.value;AB.fee=this.value==='Follow-up'&&dn(AB.did).ff?dn(AB.did).ff:dn(AB.did).f;abkRender()">${VT.map(v => `<option ${AB.vt == v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+  </div>
+  <div class="grid">
+    <div><label for="ab_fee">Fee (${cur()})</label><input id="ab_fee" type="number" min="0" value="${AB.fee}" oninput="AB.fee=+this.value;$('#ab_net').textContent='${cur()}'+Math.max(0,(+AB.fee||0)-(+AB.disc||0))"></div>
+    <div><label for="ab_disc">Discount (${cur()})</label><input id="ab_disc" type="number" min="0" value="${AB.disc}" oninput="AB.disc=+this.value;$('#ab_net').textContent='${cur()}'+Math.max(0,(+AB.fee||0)-(+AB.disc||0))"></div>
+    <div><label for="ab_pay">Payment Method</label><select id="ab_pay" onchange="AB.pay=this.value;AB.paid=(this.value!='Pay at hospital');abkRender()">${PM.map(p => `<option ${AB.pay == p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
+  </div>
+  <div class="row sp" style="margin-top:6px">
+    <div class="sw" style="margin:0"><input type="checkbox" id="ab_pd" ${AB.paid ? 'checked' : ''} onchange="AB.paid=this.checked"><label for="ab_pd" style="margin:0">Mark Paid Now</label></div>
+    <div>Net Payable: <b id="ab_net">${cur()}${net}</b></div>
+  </div>
+  <div class="grid">
+    <div><label for="ab_tx">TrxID / Receipt Ref</label><input id="ab_tx" value="${esc(AB.tx)}" oninput="AB.tx=this.value" placeholder="Optional"></div>
+    <div><label for="ab_by">Source</label><select id="ab_by" onchange="AB.by=this.value">${['Admin', 'Walk-in', 'Phone'].map(b => `<option ${AB.by == b ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
+  </div>
+  <label for="ab_r">Chief Complaint / Reason</label><input id="ab_r" value="${esc(AB.r)}" oninput="AB.r=this.value" placeholder="Optional">
+  <label for="ab_nt">Internal Clinic Note</label><input id="ab_nt" value="${esc(AB.nt)}" oninput="AB.nt=this.value" placeholder="Visible to staff">
+  <p class="no-print"><button class="btn" onclick="abkConfirm()">Confirm & Issue Slip</button></p>`);
+        }
+
+        function abkConfirm() {
+            let pid = AB.pid;
+            if (AB.mode === 'new') {
+                const n = AB.np.n.trim(), ph = AB.np.ph.trim();
+                if (n.length < 3) return toast('Enter patient full name (min 3 chars).');
+                if (!/^01[3-9]\d{8}$/.test(ph)) return toast('Enter valid 11-digit mobile (e.g. 01712345678).');
+                const exist = S.pts.find(p => p.ph === ph);
+                if (exist) { pid = exist.id; toast('Matched existing patient by mobile number.') }
+                else {
+                    const np = { id: S.n++, n, ph, age: +AB.np.age || 0, gn: AB.np.gn, bg: AB.np.bg, ad: '', em: '', al: '', ch: '', cs: { docs: 1, fam: 0 } };
+                    S.pts.push(np); pid = np.id;
+                    logA('Registered walk-in patient: ' + n, 'Patient');
+                }
+            } else if (!pid || !S.pts.some(p => p.id == pid)) return toast('Please select a patient.');
+            const slot = (AB.customT || '').trim() || AB.t;
+            if (!slot) return toast('Choose a time slot or enter a custom walk-in time.');
+            if (!AB.d) return toast('Choose an appointment date.');
+            const d = dn(AB.did);
+            const a = {
+                id: S.n++, pid, did: AB.did, d: AB.d, t: slot, vt: AB.vt || 'New',
+                fee: Math.max(0, +AB.fee || 0), disc: Math.max(0, +AB.disc || 0),
+                pay: AB.pay, paid: AB.paid ? 1 : 0, tx: (AB.tx || '').trim(),
+                st: 'Upcoming', tok: nextTok(AB.did, AB.d), by: AB.by || 'Admin',
+                r: (AB.r || '').trim(), nt: (AB.nt || '').trim(), ca: Date.now()
+            };
+            S.ap.push(a);
+            push(`Appointment booked by Admin: ${d.n} on ${dl(a.d)} at ${a.t} (${bkNo(a)}, Serial #${a.tok}).`, pid);
+            logA(`Admin booked ${bkNo(a)} for ${pt(pid).n} with ${d.n}`, 'Booking');
+            sv(); render();
+            slipModal(a.id, 'Appointment Booked (Admin)');
+        }
+
+        function aSet(id, stName) {
+            const a = S.ap.find(x => x.id == id); if (!a) return;
+            const d = dn(a.did);
+            a.st = stName;
+            push(stName == 'Cancelled' ? `Your appointment ${bkNo(a)} with ${d.n} on ${dl(a.d)} was cancelled.` + (a.paid ? ' Refund will be processed.' : '') : `Visit ${bkNo(a)} with ${d.n} is now ${stName}.`, a.pid);
+            logA(`${bkNo(a)} marked ${stName}`, 'Visit');
+            sv(); toast(`Visit marked ${stName}`); render();
+        }
+
+        function cancel(id) { ask('Cancel this appointment?', () => aSet(id, 'Cancelled'), 'Yes, cancel') }
+
+        function payModal(id) {
+            const a = S.ap.find(x => x.id == id); if (!a) return;
+            const d = dn(a.did);
+            md(`<h2>Record Payment — ${bkNo(a)}</h2>
+  <p class="mut">${esc(pt(a.pid).n)} with ${esc(d.n)}</p>
+  <label for="pm_m">Payment Method</label>
+  <select id="pm_m">${PM.filter(x => x != 'Pay at hospital').map(m => `<option ${a.pay == m ? 'selected' : ''}>${m}</option>`).join('')}</select>
+  <div class="grid">
+    <div><label for="pm_f">Fee (${cur()})</label><input id="pm_f" type="number" min="0" value="${a.fee !== undefined ? a.fee : d.f}"></div>
+    <div><label for="pm_d">Discount (${cur()})</label><input id="pm_d" type="number" min="0" value="${a.disc || 0}"></div>
+  </div>
+  <label for="pm_tx">Transaction ID / Receipt No.</label><input id="pm_tx" value="${esc(a.tx || '')}" placeholder="Optional">
+  <p><button class="btn ok" onclick="savePay(${id})">Confirm Payment</button></p>`);
+        }
+
+        function savePay(id) {
+            const a = S.ap.find(x => x.id == id); if (!a) return;
+            a.pay = $('#pm_m').value; a.fee = Math.max(0, +$('#pm_f').value || 0); a.disc = Math.max(0, +$('#pm_d').value || 0);
+            a.tx = $('#pm_tx').value.trim(); a.paid = 1;
+            push(`Payment of ${cur()}${netFee(a)} received for ${bkNo(a)} (${a.pay}). Thank you.`, a.pid);
+            logA(`Payment ${cur()}${netFee(a)} recorded for ${bkNo(a)}`, 'Billing');
+            sv(); cm(); toast('Payment recorded'); render();
+        }
+
+        function refundAp(id) {
+            ask('Mark this paid cancelled appointment as Refunded (Paid = 0)?', () => {
+                const a = S.ap.find(x => x.id == id); if (!a) return;
+                a.paid = 0; a.nt = (a.nt ? a.nt + ' | ' : '') + 'Refunded';
+                push(`Refund processed for cancelled appointment ${bkNo(a)}.`, a.pid);
+                logA(`Refunded ${bkNo(a)}`, 'Billing');
+                sv(); toast('Marked as refunded'); render();
+            }, 'Mark Refunded');
+        }
+
+        function editApModal(id) {
+            const a = S.ap.find(x => x.id == id); if (!a) return;
+            md(`<h2>Edit / Reschedule ${bkNo(a)}</h2>
+  <p class="mut">${esc(pt(a.pid).n)}</p>
+  <label for="ea_doc">Doctor</label>
+  <select id="ea_doc">${S.docs.map(d => `<option value="${d.id}" ${a.did == d.id ? 'selected' : ''}>${esc(d.n)} (${esc(d.s)})</option>`).join('')}</select>
+  <div class="grid">
+    <div><label for="ea_d">Date</label><input id="ea_d" type="date" value="${a.d}"></div>
+    <div><label for="ea_t">Time</label><input id="ea_t" value="${esc(a.t)}"></div>
+  </div>
+  <div class="grid">
+    <div><label for="ea_vt">Visit Type</label><select id="ea_vt">${VT.map(v => `<option ${a.vt == v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+    <div><label for="ea_st">Status</label><select id="ea_st">${ST.slice(1).map(s => `<option ${a.st == s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+  </div>
+  <label for="ea_r">Reason</label><input id="ea_r" value="${esc(a.r || '')}">
+  <label for="ea_nt">Internal Staff Note</label><input id="ea_nt" value="${esc(a.nt || '')}">
+  <p><button class="btn" onclick="saveApEdit(${id})">Save Changes</button></p>`);
+        }
+
+        function saveApEdit(id) {
+            const a = S.ap.find(x => x.id == id); if (!a) return;
+            const nd = +($('#ea_doc').value), ndate = $('#ea_d').value, nt = $('#ea_t').value.trim();
+            if (!ndate || !nt) return toast('Date and time are required.');
+            a.did = nd; a.d = ndate; a.t = nt; a.vt = $('#ea_vt').value; a.st = $('#ea_st').value;
+            a.r = $('#ea_r').value.trim(); a.nt = $('#ea_nt').value.trim();
+            logA(`Updated ${bkNo(a)} (${a.st})`, 'Visit');
+            sv(); cm(); toast('Appointment updated'); render();
+        }
+
+        /* ---------------- DOCTORS, PATIENTS, REPORTS ADMIN ---------------- */
+        const pf = (p, showRem = false) => `<label for="pn">Full name *</label><input id="pn" value="${esc(p.n || '')}" placeholder="e.g. Rahim Uddin">
+<label for="pp">Mobile number *</label><input id="pp" inputmode="tel" value="${esc(p.ph || '')}" placeholder="01XXXXXXXXX">
+<div class="grid">
+  <div><label for="pa">Age</label><input id="pa" type="number" min="0" max="120" value="${p.age || ''}"></div>
+  <div><label for="pg">Gender</label><select id="pg">${['Male', 'Female', 'Other'].map(g => `<option ${p.gn == g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+  <div><label for="pb">Blood group</label><select id="pb">${['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(b => `<option ${p.bg == b ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
+</div>
+<label for="pem">Emergency contact</label><input id="pem" inputmode="tel" value="${esc(p.em || '')}" placeholder="Optional alt phone">
+<label for="pal">Known Allergies (highlighted to doctors)</label><input id="pal" value="${esc(p.al || '')}" placeholder="e.g. Penicillin, Sulfa drugs">
+<label for="pch">Chronic Conditions</label><input id="pch" value="${esc(p.ch || '')}" placeholder="e.g. Diabetes, Hypertension">
+<label for="pmed">Current Medications</label><input id="pmed" value="${esc(p.meds || '')}" placeholder="e.g. Metformin 500mg, Amlodipine 5mg">
+<div class="grid">
+  <div><label for="psurg">Past Surgeries / Hospitalizations</label><input id="psurg" value="${esc(p.surg || '')}" placeholder="e.g. Appendectomy (2018)"></div>
+  <div><label for="pfh">Family Medical History</label><input id="pfh" value="${esc(p.fh || '')}" placeholder="e.g. Father: Hypertension"></div>
+</div>
+<label for="pd">Address</label><input id="pd" value="${esc(p.ad || '')}">
+${showRem ? `<label for="prem">Remark (optional)</label><textarea id="prem" rows="2" maxlength="300" placeholder="Optional note (max 300 characters)">${esc(p.rem || '')}</textarea>` : ''}`;
+
+        function svPt(id, autoLogin = false) {
+            const n = $('#pn').value.trim(), ph = $('#pp').value.trim();
+            if (n.length < 3) return toast('Enter full name (min 3 characters).');
+            if (!/^01[3-9]\d{8}$/.test(ph)) return toast('Enter valid mobile number, e.g. 01712345678.');
+            if (!id && S.pts.some(p => p.ph === ph)) return toast('A patient with this mobile number already exists.');
+            const remEl = $('#prem');
+            const o = { n, ph, age: +$('#pa').value || 0, gn: $('#pg').value, bg: $('#pb').value, em: $('#pem').value.trim(), al: $('#pal').value.trim(), ch: $('#pch').value.trim(), meds: $('#pmed').value.trim(), surg: $('#psurg').value.trim(), fh: $('#pfh').value.trim(), ad: $('#pd').value.trim() };
+            if (remEl) o.rem = remEl.value.trim().slice(0, 300);
+            if (id) {
+                Object.assign(S.pts.find(p => p.id == id), o);
+                logA('Updated patient: ' + n, 'Patient');
+            } else {
+                const np = { id: S.n++, rem: '', ...o, cs: { docs: 1, fam: 0 } };
+                S.pts.push(np);
+                logA('Added patient: ' + n, 'Patient');
+                if (autoLogin) { S.pid = np.id; S.role = 'p'; V = 'home' }
+            }
+            sv(); cm(); toast(autoLogin ? 'Welcome to SebaBook!' : 'Patient saved'); render();
+        }
+
+        function ptForm(id) { md(`<h2>${id ? 'Edit' : 'Add'} Patient</h2>${pf(id ? pt(id) : {}, true)}<p><button class="btn" onclick="svPt(${id})">Save Patient</button></p>`) }
+
+        function delPt(id) {
+            if (S.ap.some(a => a.pid == id && a.st == 'Upcoming')) return toast('Cancel upcoming appointments for this patient first.');
+            ask(`Delete ${esc(pt(id).n)} and all their visits & records?`, () => {
+                S.pts = S.pts.filter(p => p.id != id); S.ap = S.ap.filter(a => a.pid != id); S.rc = S.rc.filter(r => r.pid != id); S.nt = S.nt.filter(n => n.p != id);
+                if (S.pid == id) S.pid = S.pts[0] ? S.pts[0].id : 0;
+                logA('Deleted patient ID ' + id, 'Patient');
+                sv(); toast('Patient deleted'); render();
+            }, 'Delete Patient');
+        }
+
+        function ptProfileModal(id) {
+            const p = pt(id), A = S.ap.filter(a => a.pid == id).sort((a, b) => b.d.localeCompare(a.d)), R = S.rc.filter(r => r.pid == id);
+            const spent = A.filter(a => a.paid && a.st != 'Cancelled').reduce((s, a) => s + netFee(a), 0);
+            const due = A.filter(a => !a.paid && (a.st == 'Upcoming' || a.st == 'Checked-in' || a.st == 'Completed')).reduce((s, a) => s + netFee(a), 0);
+            md(`<h2>${esc(p.n)}</h2>
+  <p class="mut">${[p.age ? p.age + ' yrs' : '', p.gn, p.bg, p.ph].filter(Boolean).join(' · ')}<br>${esc(p.ad || '')}${p.em ? ' · Emergency: ' + esc(p.em) : ''}</p>
+  ${p.rem ? `<div class="mut" style="margin-bottom:6px"><b>Remark:</b> ${esc(p.rem)}</div>` : ''}
+  ${p.al ? `<div class="alrt">Allergies: ${esc(p.al)}</div>` : ''}
+  ${p.ch ? `<div class="warn">Chronic: ${esc(p.ch)}</div>` : ''}
+  <div class="grid" style="margin:10px 0">
+    <div class="card" style="margin:0"><div class="mut">Visits</div><b>${A.length}</b></div>
+    <div class="card" style="margin:0"><div class="mut">Records</div><b>${R.length}</b></div>
+    <div class="card" style="margin:0"><div class="mut">Paid</div><b>${cur()}${spent}</b></div>
+    <div class="card" style="margin:0"><div class="mut">Due</div><b>${cur()}${due}</b></div>
+  </div>
+  <div class="row no-print" style="margin-bottom:10px">
+    <button class="btn sm" onclick="cm();abk({pid:${p.id}})">${ic('plus')} Book Visit</button>
+    <button class="btn o sm" onclick="hist(${p.id})">${ic('pulse')} Medical History</button>
+    <button class="btn o sm" onclick="cm();Q.sys='rep';V='asys';render();setTimeout(()=>{if($('#pq'))$('#pq').value=${p.id}},20)">${ic('file')} Add Report</button>
+    <button class="btn o sm" onclick="ptForm(${p.id})">${ic('edit')} Edit Profile</button>
+  </div>
+  <h3>Appointments (${A.length})</h3>
+  ${A.length ? A.slice(0, 6).map(a => `<div class="card" style="padding:10px"><div class="row sp"><b>${bkNo(a)} · ${esc(dn(a.did).n)}</b><span class="tag ${tg(a.st)}">${a.st}</span></div><div class="mut">${dl(a.d)} ${a.t} · ${a.paid ? 'Paid ' + cur() + netFee(a) : 'Due ' + cur() + netFee(a)}</div></div>`).join('') : '<p class="mut">No appointments.</p>'}
+  <h3>Reports & Prescriptions (${R.length})</h3>
+  ${R.length ? R.slice(0, 6).map(r => `<div class="card row sp" style="padding:10px"><div><b>${esc(r.t)}</b> <span class="tag">${esc(r.k)}</span><div class="mut">${dl(r.d)}</div></div><button class="btn o sm" onclick="rv(${r.id})">Open</button></div>`).join('') : '<p class="mut">No medical records.</p>'}`);
+        }
+
+        function df(id) {
+            const d = id ? dn(id) : { n: '', q: '', s: 'Medicine', h: S.cfg.cn, l: 'Dhaka', rm: '', exp: 8, f: 800, ff: 500, w: [6, 0, 1, 2, 3, 4], sl: SL.join(', '), ac: true, off: [] };
+            md(`<h2>${id ? 'Edit' : 'Add'} Doctor</h2>
+  <label for="fn">Name *</label><input id="fn" value="${esc(d.n)}" placeholder="Dr. Full Name">
+  <label for="fq">Qualifications / Degrees</label><input id="fq" value="${esc(d.q || '')}" placeholder="e.g. MBBS, FCPS (Cardiology)">
+  <div class="grid">
+    <div><label for="fs">Specialty</label><select id="fs">${SP.map(s => `<option ${d.s == s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+    <div><label for="fexp">Experience (yrs)</label><input id="fexp" type="number" min="0" value="${d.exp || 8}"></div>
+  </div>
+  <div class="grid">
+    <div><label for="ff">New Fee (${cur()}) *</label><input id="ff" type="number" min="0" value="${d.f}"></div>
+    <div><label for="fff">Follow-up Fee (${cur()})</label><input id="fff" type="number" min="0" value="${d.ff || Math.round(d.f * 0.6)}"></div>
+  </div>
+  <div class="grid">
+    <div><label for="fh">Hospital / Clinic</label><input id="fh" value="${esc(d.h)}"></div>
+    <div><label for="fo">Area</label><input id="fo" value="${esc(d.l)}"></div>
+    <div><label for="frm">Room / Chamber</label><input id="frm" value="${esc(d.rm || '')}" placeholder="Room 302"></div>
+  </div>
+  <label>Available Days</label>
+  <div class="grid">${WD.map(w => `<label class="chip" style="margin:0"><input type="checkbox" class="wd" value="${w[0]}" ${d.w.includes(w[0]) ? 'checked' : ''}>${w[1]}</label>`).join('')}</div>
+  <label for="fz">Time Slots (comma-separated)</label><input id="fz" value="${esc(d.sl)}">
+  <div class="sw"><input type="checkbox" id="fa" ${d.ac !== false ? 'checked' : ''}><label for="fa" style="margin:0">Accepting appointments</label></div>
+  <p><button class="btn" onclick="svDoc(${id})">Save Doctor</button></p>`);
+        }
+
+        function svDoc(id) {
+            const n = $('#fn').value.trim(), f = +$('#ff').value, ff = +$('#fff').value || Math.round(f * 0.6), w = $$('.wd:checked').map(x => +x.value), sl = $('#fz').value;
+            if (n.length < 3) return toast('Enter doctor name.');
+            if (!(f > 0)) return toast('Enter a valid fee above 0.');
+            if (!w.length) return toast('Select at least one working day.');
+            if (!sls({ sl }).length) return toast('Add at least one time slot.');
+            const o = { n, q: $('#fq').value.trim(), s: $('#fs').value, exp: +$('#fexp').value || 8, f, ff, h: $('#fh').value.trim() || S.cfg.cn, l: $('#fo').value.trim() || 'Dhaka', rm: $('#frm').value.trim(), w, sl, ac: $('#fa').checked };
+            if (id) Object.assign(S.docs.find(d => d.id == id), o);
+            else S.docs.push({ id: S.n++, a: [0], off: [], ...o });
+            logA(`${id ? 'Updated' : 'Added'} doctor: ${n}`, 'Doctor');
+            sv(); cm(); toast('Doctor saved'); render();
+        }
+
+        function docLeaveModal(id) {
+            const d = dn(id);
+            d.off = d.off || [];
+            md(`<h2>Leave / Blocked Dates — ${esc(d.n)}</h2>
+  <p class="mut">Patients cannot book on these dates.</p>
+  <div class="row">
+    <input id="lv_dt" type="date" min="${dt(0)}" value="${dt(0)}" style="flex:1">
+    <button class="btn" onclick="addDocLeave(${id})">Block Date</button>
+  </div>
+  <div style="margin-top:12px">
+    ${d.off.length ? d.off.sort().map(x => `<div class="card row sp" style="padding:10px"><b>${dlFull(x)}</b><button class="btn d sm" onclick="remDocLeave(${id},'${x}')">Unblock</button></div>`).join('') : '<p class="mut">No leave dates blocked.</p>'}
+  </div>`);
+        }
+        function addDocLeave(id) {
+            const d = S.docs.find(x => x.id == id), v = $('#lv_dt').value;
+            if (!v) return toast('Pick a date.');
+            d.off = d.off || [];
+            if (!d.off.includes(v)) d.off.push(v);
+            logA(`Blocked ${v} for ${d.n}`, 'Doctor'); sv(); docLeaveModal(id);
+        }
+        function remDocLeave(id, v) {
+            const d = S.docs.find(x => x.id == id);
+            d.off = (d.off || []).filter(x => x !== v);
+            logA(`Unblocked ${v} for ${d.n}`, 'Doctor'); sv(); docLeaveModal(id);
+        }
+
+        function togDoc(id) {
+            const d = S.docs.find(x => x.id == id); d.ac = d.ac === false;
+            logA(`${d.n} set ${d.ac ? 'Active' : 'Inactive'}`, 'Doctor'); sv(); toast(d.ac ? 'Doctor activated' : 'Doctor set to inactive'); render();
+        }
+
+        function delDoc(id) {
+            const u = S.ap.filter(a => a.did == id && (a.st == 'Upcoming' || a.st == 'Checked-in')).length;
+            if (u) return md(`<h2>Cannot Delete Yet</h2><p>${esc(dn(id).n)} has ${u} active appointment(s). Cancel or complete them first, or make the doctor inactive.</p><button class="btn" onclick="cm();togDoc(${id})">Make Inactive</button>`);
+            ask(`Delete ${esc(dn(id).n)}? Past records will remain.`, () => {
+                S.docs = S.docs.filter(d => d.id != id);
+                logA('Deleted doctor ID ' + id, 'Doctor'); sv(); toast('Doctor deleted'); render();
+            }, 'Delete Doctor');
+        }
+
+        function addRep() {
+            const t = $('#pt').value.trim();
+            if (!t) return toast('Enter a report/prescription title.');
+            if (!S.pts.length) return toast('No patients available.');
+            const k = $('#pk').value, p = +$('#pq').value, did = +($('#pdid') ? $('#pdid').value : 0);
+            S.rc.unshift({ id: S.n++, t, k, pid: p, did, d: dt(0), x: $('#px').value.trim() || '(no summary)' });
+            push(`Your ${k.toLowerCase()} "${t}" is ready in Records.`, p);
+            logA(`Published ${k} "${t}" for ${pt(p).n}`, 'Clinical');
+            sv(); toast('Published and patient notified'); render();
+        }
+        function delRep(id) {
+            ask('Delete this report/prescription permanently?', () => {
+                S.rc = S.rc.filter(r => r.id != id); logA('Deleted report ID ' + id, 'Clinical'); sv(); toast('Deleted'); render();
+            }, 'Delete');
+        }
+
+        /* ---------------- DATA BACKUP, RESTORE, SNAPSHOTS & CSV ---------------- */
+        function requireAdmin() {
+            if (S.role !== 'a') { toast('Admin permission required.'); return false }
+            return true;
+        }
+        function checksum(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) }
+            return (h >>> 0).toString(16).padStart(8, '0');
+        }
+
+        function getSnaps() {
+            try { return JSON.parse(localStorage.getItem('sb1_snaps') || '[]') } catch (e) { return [] }
+        }
+        function saveSnap(label = 'Auto Snapshot') {
+            if (!requireAdmin()) return false;
+            try {
+                const list = getSnaps();
+                const cleanState = JSON.parse(JSON.stringify(S)); cleanState.role = null;
+                list.unshift({ id: Date.now(), at: Date.now(), label, stats: { docs: S.docs.length, pts: S.pts.length, ap: S.ap.length, rc: S.rc.length }, data: cleanState });
+                localStorage.setItem('sb1_snaps', JSON.stringify(list.slice(0, 5)));
+                return true;
+            } catch (e) { return false }
+        }
+        function restoreSnap(id) {
+            if (!requireAdmin()) return;
+            const sn = getSnaps().find(x => x.id == id); if (!sn) return toast('Snapshot not found.');
+            ask(`Restore local snapshot "${esc(sn.label)}" from ${fts(sn.at)}? Current state will be saved as a new snapshot first.`, () => {
+                saveSnap('Pre-Snapshot Safety Backup');
+                const keepRole = S.role;
+                S = migrate(sn.data);
+                S.role = keepRole;
+                logA(`Restored local snapshot: ${sn.label}`, 'Backup');
+                sv(); toast('Snapshot restored!'); render();
+            }, 'Restore Snapshot');
+        }
+        function delSnap(id) {
+            if (!requireAdmin()) return;
+            const list = getSnaps().filter(x => x.id != id);
+            localStorage.setItem('sb1_snaps', JSON.stringify(list));
+            toast('Snapshot removed'); render();
+        }
+
+        function exportBackup() {
+            if (!requireAdmin()) return;
+            const payload = JSON.parse(JSON.stringify(S));
+            payload.role = null;
+            const serialized = JSON.stringify(payload);
+            const pkg = {
+                app: 'SebaBook',
+                schema: 4,
+                exportedAt: new Date().toISOString(),
+                clinic: S.cfg.cn,
+                checksum: checksum(serialized),
+                stats: { docs: S.docs.length, pts: S.pts.length, ap: S.ap.length, rc: S.rc.length, lg: S.lg.length },
+                data: payload
+            };
+            const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+            a.href = url; a.download = `SebaBook-Backup-${stamp}.json`;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            S.cfg.lastBk = Date.now(); S.cfg.bkCount = (S.cfg.bkCount || 0) + 1;
+            logA('Exported full JSON backup', 'Backup');
+            sv(); toast('Full backup downloaded!'); if (S.role === 'a') render();
+        }
+
+        function parseBackupText(txt) {
+            let parsed;
+            try { parsed = JSON.parse(txt) } catch (e) { return { err: 'Invalid JSON file. Please select a valid SebaBook backup.' } }
+            const isWrapped = parsed && parsed.app === 'SebaBook' && parsed.data;
+            const data = isWrapped ? parsed.data : parsed;
+            if (!data || !Array.isArray(data.docs) || !Array.isArray(data.ap)) {
+                return { err: 'Unrecognized backup format. Missing doctors or appointments arrays.' };
+            }
+            let integrity = 'Unverified (legacy format)';
+            if (isWrapped && parsed.checksum) {
+                const calc = checksum(JSON.stringify(parsed.data));
+                integrity = calc === parsed.checksum ? 'Verified (checksum OK)' : 'Warning: File modified or checksum mismatch!';
+            }
+            return {
+                pkg: isWrapped ? parsed : { exportedAt: null, clinic: (data.cfg && data.cfg.cn) || 'SebaBook', stats: { docs: data.docs.length, pts: (data.pts || []).length, ap: data.ap.length, rc: (data.rc || []).length } },
+                data, integrity
+            };
+        }
+
+        function handleBackupFile(file) {
+            if (!requireAdmin()) return;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => previewRestore(e.target.result);
+            reader.onerror = () => toast('Could not read file.');
+            reader.readAsText(file);
+        }
+
+        function previewRestore(txt) {
+            if (!requireAdmin()) return;
+            const res = parseBackupText(txt);
+            if (res.err) return toast(res.err);
+            RESTORE_CANDIDATE = res.data;
+            const p = res.pkg, st = p.stats || { docs: res.data.docs.length, pts: (res.data.pts || []).length, ap: res.data.ap.length, rc: (res.data.rc || []).length };
+            const badCk = res.integrity.startsWith('Warning');
+            md(`<h2>Verify Backup Before Restore</h2>
+  <div class="${badCk ? 'warn' : 'okbox'}">Integrity: ${esc(res.integrity)}</div>
+  <div class="card">
+    <div><b>Clinic:</b> ${esc(p.clinic || 'SebaBook')}</div>
+    <div><b>Exported:</b> ${p.exportedAt ? fts(p.exportedAt) : 'Unknown'}</div>
+    <div class="grid" style="margin-top:8px">
+      <div><b>${st.docs}</b> Doctors</div>
+      <div><b>${st.pts}</b> Patients</div>
+      <div><b>${st.ap}</b> Visits</div>
+      <div><b>${st.rc}</b> Records</div>
+    </div>
+  </div>
+  <p class="mut">A safety snapshot of your current data will be saved automatically before restoring.</p>
+  <div class="row">
+    <button class="btn d" onclick="applyRestore('replace')">Full Replace Restore</button>
+    <button class="btn" onclick="applyRestore('merge')">Smart Merge (Keep Existing)</button>
+  </div>`);
+        }
+
+        function applyRestore(mode) {
+            if (!requireAdmin()) return;
+            if (!RESTORE_CANDIDATE) return;
+            saveSnap('Pre-Restore Auto Backup');
+            const keepRole = S.role;
+            const inc = migrate(JSON.parse(JSON.stringify(RESTORE_CANDIDATE)));
+            if (mode === 'replace') {
+                S = inc;
+                S.role = keepRole;
+                logA('Full restore completed from backup', 'Backup');
+                toast('Full backup restored! (Safety snapshot saved)');
+            } else {
+                let added = 0;
+                const addUnique = (arr, item, keyFn) => { if (!arr.some(x => keyFn(x) === keyFn(item))) { arr.push(item); added++ } };
+                inc.docs.forEach(d => addUnique(S.docs, d, x => x.id));
+                inc.pts.forEach(p => addUnique(S.pts, p, x => x.ph || x.id));
+                inc.ap.forEach(a => addUnique(S.ap, a, x => x.id));
+                inc.rc.forEach(r => addUnique(S.rc, r, x => x.id));
+                S.n = Math.max(S.n, inc.n || 100);
+                logA(`Merged backup (${added} new items added)`, 'Backup');
+                toast(`Smart merge complete: ${added} new item(s) added.`);
+            }
+            RESTORE_CANDIDATE = null;
+            sv(); cm(); render();
+        }
+
+        function openRestoreModal() {
+            if (!requireAdmin()) return;
+            md(`<h2>Restore from Backup (.json)</h2>
+  <div class="dropz" id="dropz_m" onclick="$('#bf_m').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');handleBackupFile(event.dataTransfer.files[0])">
+    <b>Click to select .json backup file</b><br><span class="mut">or drag and drop backup file here</span>
+  </div>
+  <input id="bf_m" type="file" accept=".json,application/json" style="display:none" onchange="handleBackupFile(this.files[0])">
+  <label for="bp_txt">Or paste backup JSON</label>
+  <textarea id="bp_txt" rows="3" placeholder='{"app":"SebaBook", ...}'></textarea>
+  <p><button class="btn o" onclick="previewRestore($('#bp_txt').value)">Verify Pasted JSON</button></p>`);
+        }
+
+        function csvCell(v) { const s = String(v ?? '').replace(/"/g, '""'); return `"${s}"` }
+        function dlCsv(name, headers, rows) {
+            if (!requireAdmin()) return;
+            const csv = '\uFEFF' + [headers.map(csvCell).join(','), ...rows.map(r => r.map(csvCell).join(','))].join('\r\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `${name}-${dt(0)}.csv`;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            logA(`Exported ${name} CSV`, 'Backup');
+            toast(`Exported ${name}.csv`);
+        }
+        function exportVisitsCsv() {
+            dlCsv('SebaBook-Visits', ['BookingID', 'Serial', 'Date', 'Time', 'Patient', 'Mobile', 'Doctor', 'Specialty', 'VisitType', 'Status', 'Fee', 'Discount', 'NetPayable', 'PaymentMethod', 'PaidStatus', 'TrxID', 'BookedBy', 'Reason'],
+                S.ap.map(a => { const p = pt(a.pid), d = dn(a.did); return [bkNo(a), a.tok || 1, a.d, a.t, p.n, p.ph, d.n, d.s, a.vt || 'New', a.st, a.fee !== undefined ? a.fee : d.f, a.disc || 0, netFee(a), a.pay, a.paid ? 'Paid' : 'Due', a.tx || '', a.by || 'Patient', a.r || ''] }));
+        }
+        function exportPatientsCsv() {
+            dlCsv('SebaBook-Patients', ['ID', 'Name', 'Mobile', 'Age', 'Gender', 'BloodGroup', 'Allergies', 'ChronicConditions', 'Medications', 'Surgeries', 'FamilyHistory', 'EmergencyContact', 'Address', 'Remark', 'TotalVisits'],
+                S.pts.map(p => [p.id, p.n, p.ph, p.age || '', p.gn || '', p.bg || '', p.al || '', p.ch || '', p.meds || '', p.surg || '', p.fh || '', p.em || '', p.ad || '', p.rem || '', S.ap.filter(a => a.pid == p.id).length]));
+        }
+        function exportDoctorsCsv() {
+            dlCsv('SebaBook-Doctors', ['ID', 'Name', 'Qualification', 'Specialty', 'Hospital', 'Area', 'Room', 'Fee', 'FollowUpFee', 'Status', 'UpcomingVisits', 'CompletedVisits'],
+                S.docs.map(d => [d.id, d.n, d.q || '', d.s, d.h, d.l, d.rm || '', d.f, d.ff || '', d.ac === false ? 'Inactive' : 'Active', S.ap.filter(a => a.did == d.id && a.st == 'Upcoming').length, S.ap.filter(a => a.did == d.id && a.st == 'Completed').length]));
+        }
+        function exportLogsCsv() {
+            dlCsv('SebaBook-AuditLog', ['Timestamp', 'User', 'Category', 'Action'], S.lg.map(l => [new Date(l.t).toISOString(), l.u, l.cat || 'General', l.m]));
+        }
+
+        function saveClinicCfg() {
+            if (!requireAdmin()) return;
+            const ap = $('#cfg_ap').value.trim(), dp = $('#cfg_dp').value.trim();
+            if (ap.length < 4 || dp.length < 4) return toast('PINs must be at least 4 characters.');
+            S.cfg.cn = $('#cfg_cn').value.trim() || 'SebaBook Demo Clinic';
+            S.cfg.ct = $('#cfg_ct').value.trim() || 'Outpatient Clinic';
+            S.cfg.cp = $('#cfg_cp').value.trim();
+            S.cfg.ca = $('#cfg_ca').value.trim();
+            S.cfg.cur = $('#cfg_cur').value.trim() || '৳';
+            S.cfg.apin = ap; S.cfg.dpin = dp;
+            S.cfg.sms = $('#cfg_sms').value.trim() || defaultCfg().sms;
+            S.cfg.note = $('#cfg_note').value.trim() || defaultCfg().note;
+            logA('Updated clinic settings', 'Settings');
+            sv(); toast('Clinic settings saved'); render();
+        }
+
+        function startCleanClinic(keepDocs) {
+            if (!requireAdmin()) return;
+            ask(`Clear all sample patients, visits, reports, and logs${keepDocs ? ' (keeping Doctors & Clinic Settings)' : ' (including Doctors, keeping Clinic Settings)'}? A local recovery snapshot will be saved first.`, () => {
+                saveSnap('Before Clean Start');
+                const keepCfg = JSON.parse(JSON.stringify(S.cfg));
+                const docs = keepDocs ? JSON.parse(JSON.stringify(S.docs)) : [];
+                S = seed(true);
+                S.cfg = keepCfg; S.docs = docs; S.role = 'a'; V = 'adm';
+                logA('Initialized clean clinic database', 'System');
+                sv(); toast('Clean clinic ready for real-life use!'); render();
+            }, 'Start Clean Clinic');
+        }
+
+        function rstDemo() {
+            if (!requireAdmin()) return;
+            ask('Load fresh sample demo data? Current data will be saved as a recovery snapshot first.', () => {
+                saveSnap('Before Demo Reset');
+                S = seed(false); S.role = 'a'; V = 'adm';
+                sv(); toast('Sample demo data loaded'); render();
+            }, 'Load Demo Data');
+        }
+
+        /* ---------------- ADMIN LIST RENDERERS ---------------- */
+        const LF = {
+            adoc() {
+                const q = (Q.adoc || '').toLowerCase();
+                const L = S.docs.filter(d => !q || (d.n + d.s + d.h + d.l + (d.q || '')).toLowerCase().includes(q));
+                return L.length ? L.map(d => {
+                    const up = S.ap.filter(a => a.did == d.id && (a.st == 'Upcoming' || a.st == 'Checked-in')).length;
+                    const dn2 = S.ap.filter(a => a.did == d.id && a.st == 'Completed').length;
+                    const rev = S.ap.filter(a => a.did == d.id && a.paid && a.st != 'Cancelled').reduce((s, a) => s + netFee(a), 0);
+                    return `<div class="card">
+        <div class="row sp"><h3>${esc(d.n)}</h3><span class="tag ${d.ac === false ? 'x' : 'ok'}">${d.ac === false ? 'Inactive' : 'Active'}</span></div>
+        <div class="mut">${esc(d.s)}${d.q ? ' · ' + esc(d.q) : ''}</div>
+        <div class="mut">${esc(d.h)}, ${esc(d.l)}${d.rm ? ' · ' + esc(d.rm) : ''} · Fee ${cur()}${d.f} / Follow-up ${cur()}${d.ff || d.f}</div>
+        <div class="mut">${WD.filter(w => d.w.includes(w[0])).map(w => w[1]).join(', ')} · ${sls(d).length} slots · ${(d.off || []).length} leave day(s)</div>
+        <div class="row" style="margin:8px 0"><span class="tag">Active: ${up}</span><span class="tag ok">Completed: ${dn2}</span><span class="tag">Rev: ${cur()}${rev}</span></div>
+        <div class="row">
+          <button class="btn sm" onclick="abk({did:${d.id}})">${ic('plus')} Book</button>
+          <button class="btn o sm" onclick="df(${d.id})">${ic('edit')} Edit</button>
+          <button class="btn o sm" onclick="docLeaveModal(${d.id})">${ic('cal')} Leave</button>
+          <button class="btn o sm" onclick="togDoc(${d.id})">${d.ac === false ? 'Activate' : 'Deactivate'}</button>
+          <button class="btn d sm" onclick="delDoc(${d.id})">${ic('trash')}</button>
+        </div>
+      </div>`;
+                }).join('') : '<div class="card">No doctors found.</div>';
+            },
+            apt() {
+                const q = (Q.apt || '').toLowerCase();
+                const L = S.pts.filter(p => !q || (p.n + p.ph + (p.bg || '') + (p.ad || '')).toLowerCase().includes(q));
+                return L.length ? L.map(p => {
+                    const vis = S.ap.filter(a => a.pid == p.id);
+                    const spent = vis.filter(a => a.paid && a.st != 'Cancelled').reduce((s, a) => s + netFee(a), 0);
+                    return `<div class="card">
+        <div class="row sp"><h3>${esc(p.n)}</h3><span class="tag">${vis.length} visits · ${cur()}${spent}</span></div>
+        <div class="mut">${[p.age ? p.age + ' yrs' : '', p.gn, p.bg, p.ph].filter(Boolean).join(' · ')}</div>
+        <div class="mut">${esc(p.ad || 'No address')}</div>
+        ${p.rem ? `<div class="mut"><b>Remark:</b> ${esc(p.rem)}</div>` : ''}
+        ${p.al ? `<div class="alrt" style="padding:4px 8px;margin-top:6px">Allergy: ${esc(p.al)}</div>` : ''}
+        <div class="row" style="margin-top:8px">
+          <button class="btn sm" onclick="abk({pid:${p.id}})">${ic('plus')} Book Visit</button>
+          <button class="btn o sm" onclick="hist(${p.id})">${ic('pulse')} Medical History</button>
+          <button class="btn o sm" onclick="ptProfileModal(${p.id})">Profile</button>
+          <button class="btn o sm" onclick="ptForm(${p.id})">${ic('edit')} Edit</button>
+          <button class="btn d sm" onclick="delPt(${p.id})">${ic('trash')}</button>
+        </div>
+      </div>`;
+                }).join('') : '<div class="card">No patients found.</div>';
+            },
+            aap() {
+                const q = (Q.aap || '').toLowerCase();
+                const L = S.ap.filter(a => {
+                    const p = pt(a.pid), d = dn(a.did);
+                    if (Q.st && a.st != Q.st) return false;
+                    if (Q.adoc && a.did != Q.adoc) return false;
+                    if (Q.apay == 'paid' && !a.paid) return false;
+                    if (Q.apay == 'due' && (a.paid || a.st == 'Cancelled' || a.st == 'No-show')) return false;
+                    if (Q.apd && a.d != Q.apd) return false;
+                    if (q && !(p.n + p.ph + d.n + bkNo(a) + (a.r || '')).toLowerCase().includes(q)) return false;
+                    return true;
+                }).sort((x, y) => y.d.localeCompare(x.d) || (x.tok || 0) - (y.tok || 0));
+                if (Q.aapv === 'tbl') {
+                    return L.length ? `<div class="card tbl-card" style="grid-column:1/-1"><div class="sc"><table class="ap-tbl"><thead><tr><th>Date</th><th>Time</th><th>Location</th><th>Serial</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Payment</th><th>View</th></tr></thead><tbody>
+                    ${L.map(a => {
+                        const p = pt(a.pid), d = dn(a.did), nf = netFee(a), rs = a.r || (a.vt === 'Follow-up' ? 'Follow-up' : 'New Issue');
+                        return `<tr>
+                            <td style="white-space:nowrap">${dmy(a.d)}</td>
+                            <td style="white-space:nowrap">${esc(a.t)}</td>
+                            <td>${esc(d.l || d.h)}</td>
+                            <td><b>#${a.tok || 1}</b></td>
+                            <td><b>${esc(p.n)}</b><div class="mut">${esc(p.ph)}</div></td>
+                            <td>${esc(d.n)}</td>
+                            <td>${esc(rs)}</td>
+                            <td><span class="tag ${tg(a.st)}">${esc(a.st)}</span></td>
+                            <td>${a.paid ? `<span class="tag ok">Paid ${cur()}${nf}</span>` : `<span class="tag w">Due ${cur()}${nf}</span>`}</td>
+                            <td><button class="icon-btn" title="View Appointment Details" aria-label="View Appointment Details" onclick="apDetailsModal(${a.id})">${ic('eye')}</button></td>
+                        </tr>`;
+                    }).join('')}</tbody></table></div></div>` : '<div class="card" style="grid-column:1/-1">No appointments match current filters.</div>';
+                }
+                return L.length ? L.map(a => {
+                    const p = pt(a.pid), d = dn(a.did), nf = netFee(a);
+                    return `<div class="card">
+        <div class="row sp">
+          <div><h3>${esc(p.n)} <span class="tag">${bkNo(a)}</span> <span class="tag">#${a.tok || 1}</span></h3><div class="mut">${esc(p.ph)} · with <b>${esc(d.n)}</b> (${esc(d.s)})</div></div>
+          <span class="tag ${tg(a.st)}">${a.st}</span>
+        </div>
+        <p style="margin:8px 0">
+          <b>${dlFull(a.d)}, ${esc(a.t)}</b> · <span class="tag">${esc(a.vt || 'New')}</span> <span class="mut">via ${esc(a.by || 'Patient')}</span><br>
+          ${a.r ? `<span class="mut">Reason: ${esc(a.r)}</span><br>` : ''}
+          ${a.nt ? `<span class="mut">Note: ${esc(a.nt)}</span><br>` : ''}
+          <span>${esc(a.pay)} · ${a.paid ? `<b style="color:var(--ok)">Paid ${cur()}${nf}</b>${a.tx ? ' (' + esc(a.tx) + ')' : ''}` : `<b style="color:var(--wink)">Due ${cur()}${nf}</b>`}</span>
+        </p>
+        <div class="row">
+          ${a.st == 'Upcoming' ? `<button class="btn sm" onclick="aSet(${a.id},'Checked-in')">Check-in</button>` : ''}
+          ${(a.st == 'Upcoming' || a.st == 'Checked-in') ? `<button class="btn ok sm" onclick="fin(${a.id})">Complete + Rx</button><button class="btn o sm" onclick="aSet(${a.id},'No-show')">No-show</button><button class="btn d sm" onclick="cancel(${a.id})">Cancel</button>` : ''}
+          ${!a.paid && a.st != 'Cancelled' && a.st != 'No-show' ? `<button class="btn ok sm" onclick="payModal(${a.id})">Record Pay</button>` : ''}
+          ${a.paid && a.st == 'Cancelled' ? `<button class="btn o sm" onclick="refundAp(${a.id})">Refund</button>` : ''}
+          <button class="btn o sm" onclick="apDetailsModal(${a.id})">${ic('eye')} View</button>
+          <button class="btn o sm" onclick="editApModal(${a.id})">${ic('edit')} Edit</button>
+          <button class="btn o sm" onclick="slipModal(${a.id})">${ic('prt')} Slip</button>
+          <button class="btn o sm" onclick="copySms(${a.id})">${ic('copy')} SMS</button>
+        </div>
+      </div>`;
+                }).join('') : '<div class="card">No appointments match current filters.</div>';
+            }
+        };
+
+        const recList = () => { const k = Q.rk || '', q = (Q.rq || '').toLowerCase(), L = MR().filter(r => (!k || r.k == k) && (!q || (r.t + r.x).toLowerCase().includes(q))); return L.length ? L.map(r => `<div class="card row sp"><div><h3>${esc(r.t)}</h3><span class="tag">${esc(r.k)}</span> <span class="mut">${dl(r.d)}${r.did ? ' · ' + esc(dn(r.did).n) : ''}</span><div class="mut">${esc(r.x.slice(0, 90))}${r.x.length > 90 ? '…' : ''}</div></div><button class="btn o sm" onclick="rv(${r.id})">Open / Print</button></div>`).join('') : '<div class="card">No matching records.</div>' };
+        const repList = () => { const rq = (Q.repq || '').toLowerCase(), reps = S.rc.filter(r => !rq || (r.t + r.x + pt(r.pid).n).toLowerCase().includes(rq)); return reps.length ? reps.map(r => `<div class="qrow"><div><b>${esc(r.t)}</b> <span class="tag">${esc(r.k)}</span><div class="mut">${esc(pt(r.pid).n)} · ${dl(r.d)}${r.did ? ' · ' + esc(dn(r.did).n) : ''}</div></div><div class="row"><button class="btn o sm" onclick="rv(${r.id})">View / Print</button><button class="btn d sm" onclick="delRep(${r.id})">${ic('trash')}</button></div></div>`).join('') : '<p class="mut">No records found.</p>' };
+        const logList = () => { const lq = (Q.lgq || '').toLowerCase(), lcat = Q.lgc || '', logs = S.lg.filter(l => (!lcat || (l.cat || 'General') == lcat) && (!lq || (l.m + l.u).toLowerCase().includes(lq))); return logs.length ? logs.map(l => `<div class="qrow"><div><span class="tag">${esc(l.cat || 'General')}</span> <b>${esc(l.m)}</b><div class="mut">${fts(l.t)} · ${esc(l.u)}</div></div></div>`).join('') : '<p class="mut">No matching log entries.</p>' };
+
+        function rl(v) { Q[V] = v; $('#al').innerHTML = LF[V]() }
+
+        /* ---------------- VIEWS ---------------- */
+        const VW = {
+            home() {
+                const A = MA(), R = MR(), p = pt(), up = A.filter(a => a.st == 'Upcoming' || a.st == 'Checked-in').sort((a, b) => a.d.localeCompare(b.d)), u = up[0];
+                const c = u ? Math.round((pDate(u.d) - pDate(dt(0))) / 864e5) : 0, dd = c < 1 ? 'Today' : c == 1 ? 'Tomorrow' : 'In ' + c + ' days';
+                const N = S.nt.filter(n => n.p == S.pid).slice(0, 4);
+                return `${S.tour ? `<div class="tour"><b>Quick Guide</b><ol><li>Tap <b>Doctors</b> to search & filter specialists.</li><li>Choose a date, slot & payment option.</li><li>View & print prescriptions anytime in <b>Records</b>.</li></ol><button class="btn o sm" onclick="S.tour=0;sv();render()">Got it</button></div>` : ''}
+    <div class="hero">
+      <div style="opacity:.85">Good day,</div>
+      <h2>${esc(p.n)}</h2>
+      <div>${[p.age ? p.age + ' yrs' : '', p.gn, p.bg ? 'Blood ' + p.bg : ''].filter(Boolean).join(' · ')}</div>
+      ${u ? `<div class="nx">
+        <span>Next Visit · ${dd} · ${bkNo(u)} (Serial #${u.tok || 1})</span>
+        <b>${esc(dn(u.did).n)} (${esc(dn(u.did).s)})</b>
+        <span>${dlFull(u.d)}, ${esc(u.t)} · ${esc(dn(u.did).h)}</span>
+      </div><div class="row"><button class="btn" onclick="go('vis')">My Appointments</button><button class="btn" onclick="apDetailsModal(${u.id})">View Details</button></div>` :
+                        `<div class="nx"><b>No upcoming visits</b><span>Book an appointment in under a minute.</span></div><button class="btn" onclick="go('docs')">Find a Doctor</button>`}
+    </div>
+    <div class="grid">
+      <div class="card"><div class="mut">Upcoming</div><h2 style="margin:0">${up.length}</h2></div>
+      <div class="card"><div class="mut">Completed</div><h2 style="margin:0">${A.filter(a => a.st == 'Completed').length}</h2></div>
+      <div class="card"><div class="mut">Reports</div><h2 style="margin:0">${R.filter(r => r.k == 'Report').length}</h2></div>
+      <div class="card"><div class="mut">Prescriptions</div><h2 style="margin:0">${R.filter(r => r.k == 'Prescription').length}</h2></div>
+    </div>
+    <h3>Book by Specialty</h3>
+    <div class="tiles">${SP.map((s, i) => `<button class="tile" onclick="F.sp='${s}';go('docs')"><b>${ic(['heart', 'steth', 'baby', 'flower', 'bone', 'drop'][i])}</b>${s}</button>`).join('')}</div>
+    <h3>Recent Activity</h3>
+    ${N.length ? N.map(n => `<div class="card row">${ic('bell')}<span>${esc(n.m)}</span></div>`).join('') : '<div class="card">No recent notifications.</div>'}`;
+            },
+
+            docs() {
+                const L = S.docs.filter(d => (!F.sp || d.s == F.sp) && (!F.q || (d.n + d.l + d.h + d.q + d.s).toLowerCase().includes(F.q.toLowerCase())) && (F.day === '' || d.a.includes(+F.day)) && (!F.fee || d.f <= +F.fee));
+                return `<h2>Find a Doctor</h2>
+    <div class="card">
+      <label for="q">Search doctor, specialty, hospital, or area</label>
+      <input id="q" type="search" value="${esc(F.q)}" oninput="F.q=this.value;fl()" placeholder="Type name, Cardiology, Dhanmondi...">
+      <div class="grid">
+        <div><label for="sp">Specialty</label><select id="sp" onchange="F.sp=this.value;render()"><option value="">All</option>${SP.map(s => `<option ${F.sp == s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+        <div><label for="dy">Available</label><select id="dy" onchange="F.day=this.value;render()"><option value="">Any day</option><option value="0" ${F.day === '0' ? 'selected' : ''}>Today</option><option value="1" ${F.day === '1' ? 'selected' : ''}>Tomorrow</option></select></div>
+        <div><label for="fe">Max Fee</label><select id="fe" onchange="F.fee=this.value;render()"><option value="">Any</option>${[700, 1000, 1200, 1500].map(f => `<option value="${f}" ${F.fee == f ? 'selected' : ''}>${cur()}${f}</option>`).join('')}</select></div>
+        <div><label for="srt">Sort</label><select id="srt" onchange="F.sort=this.value;render()"><option value="rec" ${F.sort == 'rec' ? 'selected' : ''}>Recommended</option><option value="fee" ${F.sort == 'fee' ? 'selected' : ''}>Lowest Fee</option><option value="early" ${F.sort == 'early' ? 'selected' : ''}>Earliest Slot</option></select></div>
+      </div>
+    </div>
+    <div id="dl">${dlist(L)}</div>`;
+            },
+
+            vis() {
+                const st = Q.vst || '', dfil = Q.vpdoc || '';
+                const a = MA().filter(x => (!st || x.st == st) && (!dfil || x.did == dfil)).sort((x, y) => y.d.localeCompare(x.d) || (x.tok || 0) - (y.tok || 0));
+                const docOpts = [...new Set([...S.docs.map(d => d.id), ...MA().map(x => x.did)])].map(id => dn(id)).filter(d => d.id);
+                return `<div class="row sp" style="margin-bottom:10px">
+      <h2 style="margin:0">My Appointments</h2>
+      <div class="row">
+        <select aria-label="Filter by doctor" style="width:auto;min-width:165px" onchange="Q.vpdoc=this.value;render()">
+          <option value="">All Doctors</option>
+          ${docOpts.map(d => `<option value="${d.id}" ${dfil == d.id ? 'selected' : ''}>${esc(d.n)}</option>`).join('')}
+        </select>
+        <button class="btn sm" onclick="go('docs')">${ic('plus')} Book New</button>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:12px">${['', 'Upcoming', 'Checked-in', 'Completed', 'Cancelled'].map(s => `<button class="chip ${st == s ? 'on' : ''}" onclick="Q.vst='${s}';render()">${s || 'All'}</button>`).join('')}</div>
+    ${a.length ? `<div class="card tbl-card"><div class="sc"><table class="ap-tbl">
+      <thead><tr><th>Date</th><th>Time</th><th>Location</th><th>Serial</th><th>Doctor</th><th>Reason</th><th>Status</th><th>View</th></tr></thead>
+      <tbody>${a.map(x => {
+                    const d = dn(x.did), rs = x.r || (x.vt === 'Follow-up' ? 'Follow-up' : 'New Issue');
+                    return `<tr>
+          <td style="white-space:nowrap">${dmy(x.d)}</td>
+          <td style="white-space:nowrap">${esc(x.t)}</td>
+          <td>${esc(d.l || d.h)}</td>
+          <td><b>${x.tok || 1}</b></td>
+          <td>${esc(d.n)}</td>
+          <td>${esc(rs)}</td>
+          <td><span class="tag ${tg(x.st)}">${esc(x.st)}</span></td>
+          <td><button class="icon-btn" title="View Appointment Details" aria-label="View Appointment Details" onclick="apDetailsModal(${x.id})">${ic('eye')}</button></td>
+        </tr>`;
+                }).join('')}</tbody>
+    </table></div></div>` : '<div class="card">No appointments match this filter.</div>'}`;
+            },
+
+            rec() {
+                const k = Q.rk || '', p = pt();
+                return `<div class="row sp" style="margin-bottom:8px">
+      <h2 style="margin:0">Medical History & Records</h2>
+      <button class="btn sm" onclick="hist(${S.pid})">${ic('pulse')} Full Medical History</button>
+    </div>
+    <div class="card">
+      <div class="row sp"><h3>Health Profile Summary</h3><button class="btn o sm" onclick="go('me')">${ic('edit')} Update</button></div>
+      <div class="mut">${[p.age ? p.age + ' yrs' : '', p.gn, p.bg ? 'Blood ' + p.bg : ''].filter(Boolean).join(' · ')}</div>
+      ${p.al ? `<div class="alrt" style="margin-top:8px">Allergies: ${esc(p.al)}</div>` : ''}
+      ${p.ch ? `<div class="warn">Chronic Conditions: ${esc(p.ch)}</div>` : ''}
+      <div class="grid" style="margin-top:8px">
+        <div><span class="mut">Medications:</span> <b>${esc(p.meds || 'None')}</b></div>
+        <div><span class="mut">Past Surgeries:</span> <b>${esc(p.surg || 'None')}</b></div>
+        <div><span class="mut">Family History:</span> <b>${esc(p.fh || 'None')}</b></div>
+      </div>
+    </div>
+    <input type="search" placeholder="Search reports or prescriptions..." value="${esc(Q.rq || '')}" oninput="Q.rq=this.value;$('#rr').innerHTML=recList()">
+    <div class="row" style="margin:10px 0">${['', 'Report', 'Prescription'].map(s => `<button class="chip ${k == s ? 'on' : ''}" onclick="Q.rk='${s}';render()">${s || 'All'}</button>`).join('')}</div>
+    <div id="rr">${recList()}</div>
+    <div class="card"><h3>Add an External Report</h3><label for="rt">Title</label><input id="rt" placeholder="e.g. Chest X-ray, March"><label for="rx">Summary / Notes</label><textarea id="rx" rows="3"></textarea><p><button class="btn" onclick="addOld()">Save to Records</button></p></div>`;
+            },
+
+            me() {
+                const p = pt(), cs = p.cs || S.cs;
+                return `<h2>My Profile & Privacy</h2>
+    <div class="card">${pf(p, false)}<p><button class="btn" onclick="svPt(${S.pid})">Save Profile</button></p></div>
+    <div class="card"><h3>Privacy Controls</h3>
+      <div class="sw"><input type="checkbox" id="c1" ${cs.docs ? 'checked' : ''} onchange="pt().cs.docs=+this.checked;sv();toast('Privacy updated')"><label for="c1" style="margin:0">Doctors I visit can view my medical records</label></div>
+      <div class="sw"><input type="checkbox" id="c2" ${cs.fam ? 'checked' : ''} onchange="pt().cs.fam=+this.checked;sv();toast('Privacy updated')"><label for="c2" style="margin:0">Allow family helper to view appointment schedule</label></div>
+    </div>
+    <div class="card"><h3>Help</h3><button class="btn o" onclick="S.tour=1;sv();go('home')">Show Quick Guide</button></div>`;
+            },
+
+            dsch() {
+                const d = dn(S.doc), A = S.ap.filter(a => a.did == S.doc), dn2 = A.filter(a => a.st == 'Completed'), td = A.filter(a => a.d == dt(0));
+                const L = A.filter(a => Q.dst == 'Today' ? a.d == dt(0) : Q.dst == 'All' ? true : a.st == Q.dst).sort((a, b) => a.d.localeCompare(b.d) || (a.tok || 0) - (b.tok || 0));
+                return `<div class="row sp"><div><h2>${esc(d.n)}</h2><p class="mut">${esc(d.s)} · ${esc(d.h)}${d.rm ? ' · ' + esc(d.rm) : ''} · Fee ${cur()}${d.f}</p></div><button class="btn o sm" onclick="docLeaveModal(${d.id})">${ic('cal')} My Leave Dates</button></div>
+    <div class="grid">
+      <div class="card"><div class="mut">Today's Queue</div><h2 style="margin:0">${td.filter(a => a.st != 'Cancelled').length}</h2></div>
+      <div class="card"><div class="mut">Checked-in Now</div><h2 style="margin:0">${A.filter(a => a.st == 'Checked-in').length}</h2></div>
+      <div class="card"><div class="mut">Completed</div><h2 style="margin:0">${dn2.length}</h2></div>
+      <div class="card"><div class="mut">Completed Fees</div><h2 style="margin:0">${cur()}${dn2.reduce((s, a) => s + netFee(a), 0)}</h2></div>
+    </div>
+    <div class="row" style="margin:10px 0">${['Today', 'Upcoming', 'Checked-in', 'Completed', 'All'].map(s => `<button class="chip ${Q.dst == s ? 'on' : ''}" onclick="Q.dst='${s}';render()">${s}</button>`).join('')}</div>
+    ${L.length ? L.map(a => {
+                    const p = pt(a.pid); return `<div class="card">
+      <div class="row sp"><div><h3>${esc(p.n)} <span class="tag">Serial #${a.tok || 1}</span></h3><div class="mut">${[p.age ? p.age + ' yrs' : '', p.gn, p.bg, p.ph].filter(Boolean).join(' · ')}</div></div><span class="tag ${tg(a.st)}">${a.st}</span></div>
+      ${p.al ? `<div class="alrt" style="padding:4px 8px">Allergy: ${esc(p.al)}</div>` : ''}
+      <p style="margin:6px 0"><b>${dl(a.d)}, ${esc(a.t)}</b> · ${esc(a.vt || 'New')}${a.r ? '<br>Reason: ' + esc(a.r) : ''}</p>
+      <div class="row">
+        ${(a.st == 'Upcoming' || a.st == 'Checked-in') ? `<button class="btn sm" onclick="fin(${a.id})">Complete & Write Rx</button><button class="btn o sm" onclick="aSet(${a.id},'No-show')">No-show</button>` : ''}
+        <button class="btn o sm" onclick="hist(${a.pid})">Patient History</button>
+      </div>
+    </div>`}).join('') : '<div class="card">No appointments in this filter.</div>'}`;
+            },
+
+            adm() {
+                const A = S.ap, up = A.filter(a => a.st == 'Upcoming' || a.st == 'Checked-in'), act = A.filter(a => a.st != 'Cancelled' && a.st != 'No-show');
+                const rev = A.filter(a => a.paid && a.st != 'Cancelled').reduce((s, a) => s + netFee(a), 0);
+                const due = A.filter(a => !a.paid && (a.st == 'Upcoming' || a.st == 'Checked-in' || a.st == 'Completed')).reduce((s, a) => s + netFee(a), 0);
+                const td = A.filter(a => a.d == dt(0) && a.st != 'Cancelled').sort((a, b) => (a.tok || 0) - (b.tok || 0));
+                const daysSinceBk = S.cfg.lastBk ? Math.floor((Date.now() - S.cfg.lastBk) / 864e5) : null;
+                const bar = (l, v, t, lbl) => `<div class="bar"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l)}</span><i style="--w:${t ? Math.round(v / t * 100) : 0}%"></i><b>${lbl !== undefined ? lbl : v}</b></div>`;
+                return `<div class="row sp">
+      <div><h2>Admin Overview</h2><p class="mut">${esc(S.cfg.cn)} · ${dlFull(dt(0))}</p></div>
+      <div class="row">
+        <button class="btn" onclick="abk()">${ic('plus')} Book Appointment</button>
+        <button class="btn o" onclick="exportBackup()">${ic('dl')} Backup Now</button>
+      </div>
+    </div>
+    ${daysSinceBk === null ? `<div class="warn">Backup Reminder: No JSON backup downloaded yet. <a href="#" onclick="event.preventDefault();Q.sys='bkp';go('asys')">Go to Backup & Restore</a></div>` :
+                        daysSinceBk >= 7 ? `<div class="warn">Last backup was ${daysSinceBk} days ago. Download a fresh backup soon.</div>` : ''}
+    <div class="grid">
+      ${[['Doctors', S.docs.length], ['Patients', S.pts.length], ["Today's Queue", td.length], ['Active Visits', up.length], ['Collected', cur() + rev], ['Due / Pending', cur() + due]].map(k => `<div class="card"><div class="mut">${k[0]}</div><h2 style="margin:0">${k[1]}</h2></div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="row sp"><h3>Today's Live Queue (${td.length})</h3><button class="btn o sm" onclick="Q.apd='${dt(0)}';go('aap')">Open Visits Desk</button></div>
+      ${td.length ? td.map(a => `<div class="qrow">
+        <div><b>#${a.tok || 1} · ${esc(pt(a.pid).n)}</b> <span class="tag ${tg(a.st)}">${a.st}</span><div class="mut">${esc(a.t)} · ${esc(dn(a.did).n)} · ${a.paid ? 'Paid' : 'Due ' + cur() + netFee(a)}</div></div>
+        <div class="row">
+          ${a.st == 'Upcoming' ? `<button class="btn sm" onclick="aSet(${a.id},'Checked-in')">Check-in</button>` : ''}
+          ${(a.st == 'Upcoming' || a.st == 'Checked-in') ? `<button class="btn ok sm" onclick="fin(${a.id})">Complete</button>` : ''}
+          ${!a.paid ? `<button class="btn o sm" onclick="payModal(${a.id})">Pay</button>` : ''}
+          <button class="btn o sm" onclick="slipModal(${a.id})">Slip</button>
+        </div>
+      </div>`).join('') : '<p class="mut">No appointments scheduled for today yet. Use "Book Appointment" to add walk-in or phone bookings.</p>'}
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Visits by Specialty</h3>${SP.map(s => bar(s, act.filter(a => dn(a.did).s == s).length, act.length)).join('')}</div>
+      <div class="card"><h3>Doctor Revenue</h3>${S.docs.slice(0, 6).map(d => { const r = A.filter(a => a.did == d.id && a.paid && a.st != 'Cancelled').reduce((s, a) => s + netFee(a), 0); return bar(d.n.replace(/^Dr\.\s*/, ''), r, Math.max(rev, 1), cur() + r) }).join('') || '<p class="mut">No doctors.</p>'}</div>
+      <div class="card"><h3>Visit Status</h3>${ST.slice(1).map(s => bar(s, A.filter(a => a.st == s).length, A.length)).join('')}</div>
+      <div class="card"><h3>Payment Methods</h3>${PM.map(m => bar(m, act.filter(a => a.pay == m).length, act.length)).join('')}</div>
+    </div>
+    <div class="card">
+      <div class="row sp"><h3>Recent Audit Activity</h3><button class="btn o sm" onclick="Q.sys='log';go('asys')">View Full Log (${S.lg.length})</button></div>
+      ${S.lg.slice(0, 6).map(l => `<div class="mut"><b>${fts(l.t)}</b> · ${esc(l.u)} · ${esc(l.m)}</div>`).join('') || '<p class="mut">No activity yet.</p>'}
+    </div>`;
+            },
+
+            aap() {
+                return `<div class="row sp">
+      <h2>Appointments & Queue</h2>
+      <div class="row">
+        <button class="btn o sm" onclick="Q.aapv=Q.aapv==='tbl'?'card':'tbl';render()">${Q.aapv === 'tbl' ? 'Card View' : 'Table View'}</button>
+        <button class="btn" onclick="abk()">${ic('plus')} Book Appointment</button>
+        <button class="btn o" onclick="exportVisitsCsv()">${ic('dl')} CSV</button>
+      </div>
+    </div>
+    <div class="card">
+      <input type="search" placeholder="Search patient, mobile, doctor, or SB-1001..." value="${esc(Q.aap || '')}" oninput="rl(this.value)">
+      <div class="row" style="margin:8px 0">${ST.map(s => `<button class="chip ${(Q.st || '') == s ? 'on' : ''}" onclick="Q.st='${s}';render()">${s || 'All'}</button>`).join('')}</div>
+      <div class="grid">
+        <div><label for="f_doc">Doctor</label><select id="f_doc" onchange="Q.adoc=this.value;render()"><option value="">All Doctors</option>${S.docs.map(d => `<option value="${d.id}" ${Q.adoc == d.id ? 'selected' : ''}>${esc(d.n)}</option>`).join('')}</select></div>
+        <div><label for="f_pay">Payment</label><select id="f_pay" onchange="Q.apay=this.value;render()"><option value="">All</option><option value="paid" ${Q.apay == 'paid' ? 'selected' : ''}>Paid</option><option value="due" ${Q.apay == 'due' ? 'selected' : ''}>Due / Unpaid</option></select></div>
+        <div><label for="f_dt">Date Filter</label><input id="f_dt" type="date" value="${Q.apd || ''}" onchange="Q.apd=this.value;render()"></div>
+        <div style="display:flex;align-items:flex-end;gap:6px"><button class="btn o sm" onclick="Q.apd='${dt(0)}';render()">Today</button><button class="btn o sm" onclick="Q.apd='';Q.st='';Q.adoc='';Q.apay='';Q.aap='';render()">Clear</button></div>
+      </div>
+    </div>
+    <div id="al">${LF.aap()}</div>`;
+            },
+
+            adoc() {
+                return `<div class="row sp">
+      <h2>Doctors Management</h2>
+      <div class="row">
+        <button class="btn" onclick="df(0)">${ic('plus')} Add Doctor</button>
+        <button class="btn o" onclick="exportDoctorsCsv()">${ic('dl')} CSV</button>
+      </div>
+    </div>
+    <input type="search" placeholder="Search doctors by name, specialty, area..." value="${esc(Q.adoc || '')}" oninput="rl(this.value)">
+    <div id="al" style="margin-top:12px">${LF.adoc()}</div>`;
+            },
+
+            apt() {
+                return `<div class="row sp">
+      <h2>Patients Directory</h2>
+      <div class="row">
+        <button class="btn" onclick="ptForm(0)">${ic('plus')} Add Patient</button>
+        <button class="btn o" onclick="exportPatientsCsv()">${ic('dl')} CSV</button>
+      </div>
+    </div>
+    <input type="search" placeholder="Search patient by name, mobile, blood group..." value="${esc(Q.apt || '')}" oninput="rl(this.value)">
+    <div id="al" style="margin-top:12px">${LF.apt()}</div>`;
+            },
+
+            asys() {
+                const tab = Q.sys || 'bkp', snaps = getSnaps(), kb = ((JSON.stringify(S).length) / 1024).toFixed(1);
+                const rq = (Q.repq || '').toLowerCase(), reps = S.rc.filter(r => !rq || (r.t + r.x + pt(r.pid).n).toLowerCase().includes(rq));
+                const lq = (Q.lgq || '').toLowerCase(), lcat = Q.lgc || '', logs = S.lg.filter(l => (!lcat || (l.cat || 'General') == lcat) && (!lq || (l.m + l.u).toLowerCase().includes(lq)));
+                return `<h2>Clinic & Data Center</h2>
+    <div class="seg">
+      <button class="${tab == 'bkp' ? 'on' : ''}" onclick="Q.sys='bkp';render()">Backup & Restore</button>
+      <button class="${tab == 'rep' ? 'on' : ''}" onclick="Q.sys='rep';render()">Reports & Rx (${S.rc.length})</button>
+      <button class="${tab == 'cfg' ? 'on' : ''}" onclick="Q.sys='cfg';render()">Clinic Settings</button>
+      <button class="${tab == 'log' ? 'on' : ''}" onclick="Q.sys='log';render()">Audit Log (${S.lg.length})</button>
+    </div>
+    ${tab == 'bkp' ? `
+      <div class="card">
+        <div class="row sp">
+          <div><h3>Database Health & Backup Status</h3><div class="mut">Last backup: <b>${S.cfg.lastBk ? fts(S.cfg.lastBk) : 'Never backed up'}</b> · Storage used: <b>${kb} KB</b> · Total backups: <b>${S.cfg.bkCount || 0}</b></div></div>
+          <button class="btn" onclick="exportBackup()">${ic('dl')} Download Full Backup (.json)</button>
+        </div>
+        <div class="grid" style="margin-top:10px">
+          <div class="card" style="margin:0"><div class="mut">Doctors</div><b>${S.docs.length}</b></div>
+          <div class="card" style="margin:0"><div class="mut">Patients</div><b>${S.pts.length}</b></div>
+          <div class="card" style="margin:0"><div class="mut">Appointments</div><b>${S.ap.length}</b></div>
+          <div class="card" style="margin:0"><div class="mut">Reports & Rx</div><b>${S.rc.length}</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Restore from Backup File (.json)</h3>
+        <p class="mut">Supports full replacement or smart merging without overwriting existing records. Automatically saves a safety snapshot before restoring.</p>
+        <div class="dropz" onclick="$('#bf_main').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');handleBackupFile(event.dataTransfer.files[0])">
+          <b>${ic('ul')} Click to upload .json backup file</b><br><span class="mut">or drag & drop file here</span>
+        </div>
+        <input id="bf_main" type="file" accept=".json,application/json" style="display:none" onchange="handleBackupFile(this.files[0])">
+        <button class="btn o sm" onclick="openRestoreModal()">Paste Backup JSON Manually</button>
+      </div>
+      <div class="card">
+        <div class="row sp"><h3>Local Recovery Snapshots (${snaps.length}/5)</h3><button class="btn o sm" onclick="saveSnap('Manual Snapshot');toast('Quick snapshot saved');render()">+ Save Quick Snapshot</button></div>
+        <p class="mut">Instant in-browser restore points created automatically before restores/resets or manually.</p>
+        ${snaps.length ? snaps.map(sn => `<div class="qrow">
+          <div><b>${esc(sn.label)}</b><div class="mut">${fts(sn.at)} · ${sn.stats.docs} docs, ${sn.stats.pts} pts, ${sn.stats.ap} visits</div></div>
+          <div class="row"><button class="btn o sm" onclick="restoreSnap(${sn.id})">Restore</button><button class="btn d sm" onclick="delSnap(${sn.id})">${ic('trash')}</button></div>
+        </div>`).join('') : '<p class="mut">No local snapshots saved yet.</p>'}
+      </div>
+      <div class="card">
+        <h3>Excel / CSV Exports</h3>
+        <div class="row">
+          <button class="btn o" onclick="exportVisitsCsv()">${ic('dl')} Appointments & Billing CSV</button>
+          <button class="btn o" onclick="exportPatientsCsv()">${ic('dl')} Patients CSV</button>
+          <button class="btn o" onclick="exportDoctorsCsv()">${ic('dl')} Doctors CSV</button>
+          <button class="btn o" onclick="exportLogsCsv()">${ic('dl')} Audit Log CSV</button>
+        </div>
+      </div>
+    `: tab == 'rep' ? `
+      <div class="card">
+        <h3>Publish New Report or Prescription</h3>
+        <div class="grid">
+          <div><label for="pq">Patient</label><select id="pq">${S.pts.length ? S.pts.map(p => `<option value="${p.id}">${esc(p.n)} (${esc(p.ph)})</option>`).join('') : '<option value="0">Add a patient first</option>'}</select></div>
+          <div><label for="pdid">Doctor (optional)</label><select id="pdid"><option value="0">Lab / Hospital Admin</option>${S.docs.map(d => `<option value="${d.id}">${esc(d.n)}</option>`).join('')}</select></div>
+          <div><label for="pk">Type</label><select id="pk"><option>Report</option><option>Prescription</option></select></div>
+        </div>
+        <label for="pt">Title</label><input id="pt" placeholder="e.g. Chest X-ray, Lipid Profile">
+        <label for="px">Findings / Result Summary</label><textarea id="px" rows="4"></textarea>
+        <p><button class="btn" onclick="addRep()">Publish to Patient</button></p>
+      </div>
+      <div class="card">
+        <div class="row sp"><h3>All Published Records (${S.rc.length})</h3></div>
+        <input type="search" placeholder="Search by patient or title..." value="${esc(Q.repq || '')}" oninput="Q.repq=this.value;$('#rep_list').innerHTML=repList()">
+        <div id="rep_list">${repList()}</div>
+      </div>
+    `: tab == 'cfg' ? `
+      <div class="card">
+        <h3>Clinic Identity & Security</h3>
+        <div class="grid">
+          <div><label for="cfg_cn">Clinic / Hospital Name</label><input id="cfg_cn" value="${esc(S.cfg.cn)}"></div>
+          <div><label for="cfg_ct">Tagline</label><input id="cfg_ct" value="${esc(S.cfg.ct)}"></div>
+        </div>
+        <div class="grid">
+          <div><label for="cfg_cp">Helpline Phone</label><input id="cfg_cp" value="${esc(S.cfg.cp)}"></div>
+          <div><label for="cfg_cur">Currency Symbol</label><input id="cfg_cur" value="${esc(S.cfg.cur)}" maxlength="4"></div>
+        </div>
+        <label for="cfg_ca">Clinic Address</label><input id="cfg_ca" value="${esc(S.cfg.ca)}">
+        <div class="grid">
+          <div><label for="cfg_ap">Admin Access PIN</label><input id="cfg_ap" value="${esc(S.cfg.apin)}" minlength="4"></div>
+          <div><label for="cfg_dp">Doctor Access PIN</label><input id="cfg_dp" value="${esc(S.cfg.dpin)}" minlength="4"></div>
+        </div>
+        <label for="cfg_sms">SMS / WhatsApp Reminder Template</label>
+        <textarea id="cfg_sms" rows="2">${esc(S.cfg.sms)}</textarea>
+        <div class="mut">Variables: {patient}, {doctor}, {date}, {time}, {serial}, {clinic}, {booking}</div>
+        <label for="cfg_note">Important Note (shown on Appointment Details)</label>
+        <textarea id="cfg_note" rows="2">${esc(S.cfg.note || defaultCfg().note)}</textarea>
+        <p><button class="btn" onclick="saveClinicCfg()">Save Clinic Settings</button></p>
+      </div>
+      <div class="card">
+        <h3>Real-Life Deployment & Data Reset</h3>
+        <p class="mut">Clear sample demo data before using in your real clinic, or reload sample data for testing. A safety snapshot is always saved first.</p>
+        <div class="row">
+          <button class="btn ok" onclick="startCleanClinic(true)">Start Clean Clinic (Keep Doctors)</button>
+          <button class="btn d" onclick="startCleanClinic(false)">Start Empty Clinic (Clear All)</button>
+          <button class="btn o" onclick="rstDemo()">Load Sample Demo Data</button>
+        </div>
+      </div>
+    `: `
+      <div class="card">
+        <div class="row sp"><h3>System Audit Log</h3><div class="row"><button class="btn o sm" onclick="exportLogsCsv()">${ic('dl')} CSV</button><button class="btn d sm" onclick="ask('Clear audit log entries?',()=>{S.lg=[];sv();render()},'Clear Log')">Clear</button></div></div>
+        <input type="search" placeholder="Search log..." value="${esc(Q.lgq || '')}" oninput="Q.lgq=this.value;$('#lg_list').innerHTML=logList()">
+        <div class="row" style="margin:8px 0">${['', 'Booking', 'Billing', 'Visit', 'Clinical', 'Doctor', 'Patient', 'Backup', 'Settings', 'Auth'].map(c => `<button class="chip ${(Q.lgc || '') == c ? 'on' : ''}" onclick="Q.lgc='${c}';render()">${c || 'All'}</button>`).join('')}</div>
+        <div id="lg_list">${logList()}</div>
+      </div>
+    `}`;
+            }
+        };
+
+        render();
+    </script>
+</body>
+
+</html>
